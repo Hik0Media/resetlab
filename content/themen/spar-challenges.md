@@ -4,7 +4,7 @@ beschreibung: "Von der 52-Wochen-Challenge bis zum No-Spend-Monat: sieben Spar-C
 pin: "/img/pins/07-sieben-challenges.webp"
 links: ["tagesgeld-vergleich", "amazon-spar-umschlaege"]
 freebie: "52-wochen-tracker-2027"
-stand: "2026-12-01"
+stand: "2026-11-24"
 ---
 
 Sparen klappt selten, weil man es sich vornimmt. Es klappt, wenn es ein Spiel mit klaren Regeln ist – und man jede Woche einen kleinen Haken setzen kann. Genau das sind Spar-Challenges. Hier sind sieben, sortiert von "fast unmerklich" bis "fordert dich".
@@ -51,7 +51,7 @@ Du nummerierst 100 Umschläge von 1 bis 100. Jeden Tag ziehst du einen und steck
 
 Ehrlich gesagt: Das ist viel. Rechne vorher nach, ob die großen Umschläge in dein Budget passen. Eine beliebte Abwandlung ist, nur zwei oder drei Umschläge pro Woche zu ziehen – das dauert länger, ist aber machbar.
 
-Was du brauchst: 100 Umschläge und einen Ordner oder eine Box. Fertige Sets mit nummerierten Umschlägen gibt es auch:
+Was du brauchst: 100 Umschläge und einen Ordner oder eine Box. Fertige Sets mit nummerierten Umschlägen gibt es auch.
 
 <PartnerLink id="amazon-spar-umschlaege">Spar-Umschläge und Budget-Ordner ansehen</PartnerLink>
 

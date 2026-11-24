@@ -7,7 +7,7 @@ Links: immer über die ID aus `content/links.json`. `[LINK:id]` beim Einrichten 
 Werbekennzeichnung: Jeder Partnerlink trägt „*“, der Hinweis steht in derselben Mail.
 
 Fußzeile (alle Mails):
-> * Partnerlink: Wenn du darüber ein Konto eröffnest oder wechselst, bekommt RESET LAB eine Provision. Für dich ändert sich nichts am Preis. Keine Anlageberatung.
+> * Partnerlink: Wenn du darüber ein Konto eröffnest, einen Vertrag abschließt oder etwas kaufst, bekommt RESET LAB eine Provision. Für dich ändert sich nichts am Preis. Keine Anlageberatung.
 > RESET LAB · HS-Media, Heiko Stricker · Kasinostraße 17 · 53840 Troisdorf · Impressum · Datenschutz
 
 ---

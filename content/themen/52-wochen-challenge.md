@@ -4,7 +4,7 @@ beschreibung: "Mit 1 € anfangen, jede Woche einen Euro mehr – und nach einem
 pin: "/img/pins/01-tracker-2027.webp"
 links: ["tagesgeld-vergleich", "c24-girokonto"]
 freebie: "52-wochen-tracker-2027"
-stand: "2026-12-01"
+stand: "2026-11-24"
 ---
 
 Am Monatsende ist nichts übrig, obwohl du dir jedes Mal vornimmst, mehr zu sparen? Dann ist die 52-Wochen-Challenge der einfachste Einstieg, den es gibt: Du fängst mit einem Euro an. Nach einem Jahr hast du 1.378 € – ohne dass du jemals einen großen Betrag auf einmal zur Seite legen musstest.

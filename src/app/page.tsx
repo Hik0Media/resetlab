@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Anmeldung from "@/components/Anmeldung";
 import PartnerLink from "@/components/PartnerLink";
+import Werbehinweis from "@/components/Werbehinweis";
 import { istAktiv } from "@/lib/links";
 import { alleThemen } from "@/lib/themen";
 
@@ -143,10 +144,7 @@ export default function Startseite() {
                 </div>
               ))}
             </div>
-            <p className="werbung">
-              * Partnerlink. Wenn du darüber ein Konto eröffnest oder wechselst, erhält RESET LAB
-              eine Provision. Für dich ändert sich am Preis nichts. Keine Anlageberatung.
-            </p>
+            <Werbehinweis />
           </div>
         </section>
       )}

@@ -27,35 +27,34 @@ oder entfernen.
 
 ### Mit Heiko
 
-- [ ] **Impressumsdaten:** Name, ladungsfähige Anschrift, E-Mail. Welche
+- [x] **Impressumsdaten:** erledigt 24.11. (content/rechtliches/impressum.md). Name, ladungsfähige Anschrift, E-Mail. Welche
       Anschrift, wenn der Wohnsitz ins Wohnmobil wechselt?
 - [ ] **Gewerbe und Steuer:** Affiliate-Provisionen sind gewerbliche
       Einkünfte und zählen bei der Kleinunternehmergrenze mit den
       anderen Gewerben zusammen. Deckt die bestehende Gewerbeanmeldung
       "Vermittlung / Online-Marketing" ab? Mit Steuerberater klären.
-- [ ] **Domain vs. Marke:** RESET LAB läuft unter roadmapforyourfuture.de.
+- [x] **Domain vs. Marke:** entschieden – bleibt roadmapforyourfuture.de. RESET LAB läuft unter roadmapforyourfuture.de.
       Bleibt das, oder eigene Domain? Muss vor dem Start feststehen,
       weil Pinterest die Domain bestätigt und alle Pins dorthin zeigen.
 - [x] **Haupt-Freebie:** `freebie/52-Wochen-Challenge-2027.pdf` (neu, erzeugt mit `gen_tracker.py`). Daily Reset wird Zweit-Freebie.
-- [ ] **Brevo:** AV-Vertrag (Auftragsverarbeitung) abgeschlossen?
+- [ ] **Brevo:** (AV-Vertrag siehe Sammelpunkt unten) (Auftragsverarbeitung) abgeschlossen?
       Double-Opt-in-Vorlage vorhanden?
 - [ ] **Root-CLAUDE.md** um RESET LAB als drittes Projekt ergänzen.
 
 ### Partnerprogramme
 
-- [ ] Awin: als Publisher registrieren (Website roadmapforyourfuture.de)
-- [ ] financeAds: als Publisher registrieren
+- [x] Awin: als Publisher registriert (Website roadmapforyourfuture.de)
+- [x] financeAds: als Publisher registriert
 - [ ] Finanzguru oder andere Budget-App über Awin beantragen
 - [ ] Tagesgeld-Programme beantragen
-- [ ] CHECK24: Links für Strom, Gas, DSL, Handy, Versicherungen erzeugen
+- [x] CHECK24: Links für Strom, Ökostrom, Gas, DSL, Handy in links.json (Versicherungen später)
 
 ### Technisch
 
 - [ ] n8n: Workflow `RESET – Newsletter`, eigenes Token
 - [ ] Brevo-API-Schlüssel als Credential in n8n (nur dort)
 - [x] Schrift: nur **Inter** (400/600/700/800), woff2 liegen in `pins/fonts/` – nach `public/fonts/` kopieren
-- [ ] GitHub-Repository `resetlab-web` (persönliches Konto oder
-      Organisation? RESET LAB ist kein Kundenprojekt)
+- [ ] GitHub-Repository **Resetlab** ist angelegt (24.11.) – lokales Repo als origin verbinden und pushen
 - [ ] Alte WordPress-Adressen für die 301-Tabelle sammeln (`/die-resetlab-toolbox/` → `/`)
 
 ### Pinterest
@@ -85,7 +84,7 @@ oder entfernen.
       bzw. Markenstimme führen. Aussagen wie "nutze ich selbst täglich"
       nur, wenn sie für Heiko stimmen — sonst irreführend (§ 5 UWG).
       Pinterest kennzeichnet KI-Bilder ohnehin.
-- [ ] **Zielgruppe:** Markendokument sagt "männlich, 25–45".
+- [x] **Zielgruppe:** entschieden – „Lena, 24–32“ (BRIEF.md). Alt: Markendokument sagt "männlich, 25–45".
       Pinterest-Publikum ist überwiegend weiblich. Texte so schreiben,
       dass beide sich angesprochen fühlen — oder bewusst entscheiden.
 - [ ] **Vorlage 05_stat:** "12.500 € pro Jahr … Quelle: Konsumstudie
@@ -105,13 +104,13 @@ oder entfernen.
 
 - [x] Impressum: `content/rechtliches/impressum.md` (Anschrift wie hsmedia-services.de)
 - [ ] Postfach **kontakt@roadmapforyourfuture.de** in Plesk anlegen (steht im Impressum)
-- [ ] Datenschutzerklärung schreiben (Phase 4)
+- [x] Datenschutzerklärung geschrieben (content/rechtliches/datenschutz.md), ⚠-Stellen siehe unten
 - [ ] Awin/financeAds: Programme beantragen (1822direkt, DKB, Finanzguru), Links in `content/links.json`
 - [ ] Nebenbefund: Impressum auf hsmedia-services.de nennt noch "§ 5 TMG" und "§ 55 RStV" — beide abgelöst (DDG bzw. § 18 MStV). Bei Gelegenheit anpassen.
 - [x] Mail-Serie: `content/mails/dein-spar-jahr.md` (7 Mails) – in Brevo als Automation einrichten
 - [x] Datenschutz-Entwurf: `content/rechtliches/datenschutz.md` – ⚠-Stellen klären:
       AV-Vertrag netcup + Brevo, Log-Aufbewahrung (Plesk), Hoster des n8n-Servers, LDI-NRW-Anschrift
-- [ ] PDF unter `/downloads/52-wochen-challenge-2027.pdf` ausliefern (Link in Mail 1)
+- [x] PDF liegt in public/downloads/ – unter `/downloads/52-wochen-challenge-2027.pdf` ausliefern (Link in Mail 1)
 
 ## Stand 24.11.2026 (Phase 1)
 
@@ -123,3 +122,8 @@ oder entfernen.
       aus Tagesgeld/Strom/Budget-App aktiv ist.
 - [x] Footer-Navigation: 860px-Regel nur noch für den Header (Code + entwurf/index.html).
 - [x] Themen-Liste: 52-Wochen-Challenge gehört rein, Teaser = Frontmatter `beschreibung` (BRIEF/START ergänzt).
+- [x] Hoster n8n = one.com → in datenschutz.md und TECHNIK.md eingetragen.
+- [ ] AV-Verträge: netcup (im CCP abschließen), Brevo (im Konto prüfen/herunterladen), one.com (DPA gilt laut one.com für EU-Kunden mit dem Hauptvertrag – als PDF ablegen).
+- [ ] Plesk: Protokollrotation der Domain auf 7 Tage stellen, dann ⚠ in datenschutz.md durch „7 Tage“ ersetzen.
+- [x] Phase 2 Rückfragen (24.11.): stand → 2026-11-24, Formular auf allen Themenseiten mit <Freebie>, Werbehinweis allgemein (auch Mail-Serie angepasst), PDF bewusst öffentlich, Footer ohne „Made by HS Media“.
+- [ ] Vor Go-live auf dem Server prüfen: Next-Prefetch-Dateien `__next.$d$slug.__PAGE__.txt` lieferten in der lokalen Vorschau 404 (Konsole), Seiten selbst ok.

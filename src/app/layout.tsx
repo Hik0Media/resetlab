@@ -5,6 +5,7 @@ import Fuss from "@/components/Fuss";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://roadmapforyourfuture.de"),
   title: "RESET LAB – So bleibt am Monatsende endlich was übrig",
   description:
     "Mit 1 € anfangen, nach einem Jahr 1.378 € haben. Spar-Challenges und einfache Systeme – mit kostenlosem Tracker für die 52-Wochen-Challenge.",

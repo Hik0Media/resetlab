@@ -47,7 +47,7 @@ samt Zeile weglassen. PDF freebie/ nach public/downloads/ kopieren.
 ## Phase 3 — Newsletter
 
 ```
-Anmeldeformular (Startseite + /52-wochen-challenge/) und public/api/newsletter.php nach dem Muster
+Anmeldeformular (Startseite + jede Themenseite mit <Freebie>) und public/api/newsletter.php nach dem Muster
 von Hauskauf-Lotse: Honigtopf, IP-Ratenbegrenzung, cURL an n8n mit
 X-Webhook-Token aus _private/config.php, mail() als Rückfallebene,
 Weiterleitung auf /danke/. Kein Brevo-iframe.

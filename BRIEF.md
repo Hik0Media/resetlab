@@ -36,8 +36,12 @@ Keine Personenfotos, keine KI-Personen.
 
 **52-Wochen-Challenge 2027 – Tracker zum Ausdrucken**
 Datei: `freebie/52-Wochen-Challenge-2027.pdf` → ausgeliefert unter
-`/downloads/52-wochen-challenge-2027.pdf`. Anmeldung auf der Startseite und auf
-`/52-wochen-challenge/`, Danke-Seite `/danke/`.
+`/downloads/52-wochen-challenge-2027.pdf`. Anmeldung auf der Startseite und auf jeder Themenseite mit `<Freebie>`,
+Danke-Seite `/danke/`. Das PDF ist bewusst öffentlich (statische Datei, Link
+in Mail 1) – kein Schutz nötig.
+
+Footer: nur „© 2026 RESET LAB“ – kein Hinweis auf HS Media (strikte Trennung).
+`stand` im Frontmatter = Datum der letzten inhaltlichen Prüfung, nie in der Zukunft.
 
 Die alte Daily-Reset-Checkliste ist **kein** Freebie für den Start. Es gibt
 **keine** Seite `/checkliste/`.

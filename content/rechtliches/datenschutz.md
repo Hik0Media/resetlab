@@ -41,7 +41,7 @@ Das ist nötig, um die Seite auszuliefern und Angriffe zu erkennen. Rechtsgrundl
 
 ### Was passiert bei der Anmeldung?
 
-Wenn du dich für den Tracker bzw. Newsletter anmeldest, verarbeiten wir deine **E-Mail-Adresse**. Sie wird von unserem Formular an ein Automatisierungssystem (n8n) übergeben, das auf einem von uns betriebenen Server läuft ⚠ *[Hoster und Standort des n8n-Servers eintragen]*, und von dort an unseren Versanddienstleister Brevo.
+Wenn du dich für den Tracker bzw. Newsletter anmeldest, verarbeiten wir deine **E-Mail-Adresse**. Sie wird von unserem Formular an ein Automatisierungssystem (n8n) übergeben, das auf einem von uns gemieteten Server bei one.com (One.com A/S, Dänemark; Rechenzentrum in der EU) läuft, und von dort an unseren Versanddienstleister Brevo. Mit one.com besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. ⚠ *Anschrift von One.com A/S aus dem Kundenkonto/der Rechnung übernehmen; Rechenzentrumsstandort des gebuchten Servers bestätigen.*
 
 Du bekommst zuerst eine E-Mail mit einem Bestätigungslink (**Double-Opt-in**). Erst wenn du darauf klickst, bist du angemeldet. Wir speichern Zeitpunkt der Anmeldung und der Bestätigung sowie die dabei verwendete IP-Adresse, um die Anmeldung nachweisen zu können.
 

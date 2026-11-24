@@ -102,3 +102,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
 footer .logo img{width:24px}
 footer .logo span{font-size:13px} footer nav{gap:22px;font-weight:500;flex-wrap:wrap}
 .tool p.tool-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0}
+
+/* Themenseiten */
+.thema{padding:40px 0 96px}
+.wrap.schmal{max-width:760px}
+.thema h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:18px 0 20px}
+.thema .lead{max-width:none}
+.text h2{font-size:clamp(26px,3.4vw,36px);margin:56px 0 14px}
+.text h3{font-weight:800;font-size:21px;margin:32px 0 8px}
+.text p,.text ul,.text ol{margin:0 0 18px}
+.text li{margin:0 0 6px}
+.text a{color:var(--navy);text-decoration-color:var(--terra);text-underline-offset:3px}
+.text a:hover{color:var(--terra-dunkel)}
+.text .partner{margin:24px 0}
+.text .partner a{display:inline-block;font-weight:700;color:var(--terra-dunkel);text-decoration:none;border-bottom:2px solid var(--terra)}
+.text .partner a:hover{color:var(--navy)}
+.tabelle{overflow-x:auto;margin:24px 0;border-top:2px solid var(--navy)}
+.tabelle table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.tabelle th,.tabelle td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--linie);vertical-align:top}
+.tabelle th{font-weight:700;white-space:nowrap}
+.freebie{display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:center;padding:32px;margin:40px 0;border-radius:4px}
+.freebie img{transform:rotate(2.5deg);border-radius:2px;background:#fff}
+.freebie-titel{font-weight:800;font-size:24px;line-height:1.15;letter-spacing:-.02em;margin:12px 0 18px}
+.freebie .anmeldung input{border-color:var(--creme)}
+.freebie .hint{color:#C4CADD}
+.freebie .hint a{color:var(--creme)}
+@media(max-width:640px){.freebie{grid-template-columns:1fr;padding:24px}.freebie img{width:120px}}
+.pin{margin:56px 0 0}
+.pin img{width:min(320px,100%);border-radius:3px}

@@ -80,6 +80,9 @@ Formular (eigenes HTML)
 Rückfallebene: mail() an Heiko, wenn n8n nicht antwortet.
 ```
 
+n8n läuft (Docker) auf Heikos Server bei **one.com** (One.com A/S, DK).
+Website liegt bei **netcup** (Plesk). Brevo: Brevo GmbH, Berlin.
+
 **Warum Brevo und nicht nur n8n:** n8n ist ein Automatisierer, kein
 Newsletter-System. Double-Opt-in-Nachweis, Abmeldelink, Bounce- und
 Spam-Beschwerde-Behandlung und eine Versand-IP mit gutem Ruf müsste man
@@ -101,6 +104,7 @@ Neu prüfen, wenn die Liste Brevos kostenlosen Rahmen sprengt.
 ## Deployment
 
 GitHub Actions, lftp über FTPS auf netcup, Push auf `main` = live.
+Repository: GitHub **Resetlab** (privat), Branch `main`.
 Workflow und Stolpersteine von `zurkuez-redesign\TECHNIK.md` übernehmen.
 `_private/` wird nicht gespiegelt.
 
