@@ -1,0 +1,36 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { freebie } from "@/lib/freebies";
+
+// Ziel von Brevos redirectionUrl nach dem Bestätigungsklick. Texte aus BRIEF.md.
+export const metadata: Metadata = {
+  title: "Du bist dabei – RESET LAB",
+  robots: { index: false, follow: false },
+};
+
+export default function Bestaetigt() {
+  const tracker = freebie("52-wochen-tracker-2027");
+  return (
+    <section>
+      <div className="wrap schmal">
+        <span className="label">Geschafft</span>
+        <h1>
+          Du bist dabei. Hier ist dein <span className="hl">Tracker.</span>
+        </h1>
+        <p>
+          <a className="btn btn-terra" href={tracker.pdf} download>
+            Tracker herunterladen (PDF)
+          </a>
+        </p>
+        <p className="lead">
+          Den Link bekommst du auch per Mail, falls du ihn später brauchst. In den nächsten drei
+          Wochen schicke ich dir ein paar kurze Mails, damit du dranbleibst – abmelden kannst du
+          dich jederzeit mit einem Klick.
+        </p>
+        <p>
+          <Link href="/52-wochen-challenge/">Wie die 52-Wochen-Challenge funktioniert →</Link>
+        </p>
+      </div>
+    </section>
+  );
+}

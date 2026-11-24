@@ -40,6 +40,14 @@ Datei: `freebie/52-Wochen-Challenge-2027.pdf` → ausgeliefert unter
 Danke-Seite `/danke/`. Das PDF ist bewusst öffentlich (statische Datei, Link
 in Mail 1) – kein Schutz nötig.
 
+Seite `/bestaetigt/` (noindex), Aufbau wie `/danke/`:
+- Label „Geschafft“, H1 „Du bist dabei. Hier ist dein Tracker.“
+- Button „Tracker herunterladen (PDF)“ → `/downloads/52-wochen-challenge-2027.pdf`
+- Text: „Den Link bekommst du auch per Mail, falls du ihn später brauchst. In den
+  nächsten drei Wochen schicke ich dir ein paar kurze Mails, damit du dranbleibst
+  – abmelden kannst du dich jederzeit mit einem Klick.“
+- Link „Wie die 52-Wochen-Challenge funktioniert →“ auf `/52-wochen-challenge/`.
+
 Footer: nur „© 2026 RESET LAB“ – kein Hinweis auf HS Media (strikte Trennung).
 `stand` im Frontmatter = Datum der letzten inhaltlichen Prüfung, nie in der Zukunft.
 
@@ -59,6 +67,7 @@ Die alte Daily-Reset-Checkliste ist **kein** Freebie für den Start. Es gibt
 | `/notgroschen/` | Themenseite 6 | folgt | später |
 | `/haushaltsbuch-vorlage/` | Themenseite 7 | folgt | später |
 | `/danke/` | "Bestätige deine E-Mail" | – | ✅ |
+| `/bestaetigt/` | nach dem Bestätigungsklick (Brevo `redirectionUrl`), noindex | Text siehe unten | Phase 4 |
 | `/impressum/` | | `content/rechtliches/impressum.md` | ✅ |
 | `/datenschutz/` | | `content/rechtliches/datenschutz.md` | ✅ |
 

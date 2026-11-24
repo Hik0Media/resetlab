@@ -138,12 +138,13 @@ function rl_rate_limit(array $config): void
     flock($h, LOCK_UN);
     fclose($h);
 
-    // Gelegentlich abgelaufene Zähler löschen.
-    if (random_int(1, 50) === 1) {
-        foreach (glob($ordner . '/*.json') ?: [] as $f) {
-            if ((int) @filemtime($f) < $jetzt - RL_RATE_WINDOW) {
-                @unlink($f);
-            }
+    // Bei JEDEM Aufruf alle Zähler löschen, deren letzte Anmeldung älter als
+    // eine Stunde ist (Datenschutzerklärung: "höchstens eine Stunde").
+    // Ohne weiteren Formularaufruf bleibt eine abgelaufene Datei liegen, bis
+    // jemand das Formular wieder benutzt – siehe OFFEN.md.
+    foreach (glob($ordner . '/*.json') ?: [] as $f) {
+        if ($f !== $datei && (int) @filemtime($f) < $jetzt - RL_RATE_WINDOW) {
+            @unlink($f);
         }
     }
 

@@ -156,18 +156,68 @@ n8n weg **und** `mail()` scheitert → 502-Fehlerseite, `config.php` fehlt → 5
 - [ ] Production-URL des Webhooks + Token in `_private/config.php` auf dem Server eintragen
       (Vorlage `_private/config.php.beispiel`), dazu `fallback_mail` und `fallback_from`
       (Absender muss zur Domain passen, z. B. `kontakt@roadmapforyourfuture.de`).
-- [ ] Workflow als JSON nach `E:\KI Business Zentrale\n8n Workflows\` exportieren.
+- [x] Vorlage zum Importieren liegt bereit: `n8n Workflows/RESET - Newsletter/RESET - Newsletter.json` (Liste-ID und Vorlagen-ID eintragen). Nach Änderungen wieder als JSON nach `E:\KI Business Zentrale\n8n Workflows\` exportieren.
 - [ ] Test: einmal anmelden → DOI-Mail kommt; einmal mit falschem Token in der config → Rückfall-Mail kommt.
 
 ### Fragen / Folgen für Phase 4
 
-- [ ] **`redirectionUrl` nach der Bestätigung:** Eine Seite „Bestätigt – dein Tracker kommt gleich“
+- [x] **`redirectionUrl` nach der Bestätigung:** ENTSCHIEDEN 24.11. → `https://roadmapforyourfuture.de/bestaetigt/` (Text in BRIEF.md). Eine Seite „Bestätigt – dein Tracker kommt gleich“
       gibt es laut BRIEF nicht. Vorschlag: auf `/52-wochen-challenge/` leiten, oder eine Seite
       `/bestaetigt/` ergänzen (dann BRIEF anpassen).
-- [ ] **datenschutz.md, Abschnitt Newsletter:** Dort steht, dass die IP-Adresse bei der Anmeldung
+- [x] **datenschutz.md, Abschnitt Newsletter:** ERLEDIGT 24.11. Dort stand, dass die IP-Adresse bei der Anmeldung
       gespeichert wird. Der Handler gibt **keine** IP an n8n/Brevo weiter; Brevo protokolliert die IP
       beim **Bestätigungsklick**. Satz in Phase 4 entsprechend am Code ausrichten.
-- [ ] **datenschutz.md ergänzen:** Rate-Limit speichert eine Stunde lang einen HMAC der IP-Adresse
+- [x] **datenschutz.md ergänzen:** ERLEDIGT 24.11. (Abschnitt „Schutz vor Missbrauch“). Rate-Limit speichert eine Stunde lang einen HMAC der IP-Adresse
       (keine Klartext-IP) im Temp-Ordner des Servers; Fehlerlog enthält weder E-Mail noch IP.
 - [ ] Rückfall-Fall: Die DOI-Mail kommt erst, wenn Heiko die Adresse von Hand in Brevo einträgt.
       Die Danke-Seite sagt „Wir haben dir gerade eine Mail geschickt“ – stimmt dann nur verzögert.
+- [ ] GitHub: altes Repo `hsmedia-services/Resetlab` löschen (Heiko, von Hand).
+
+## Stand 24.11.2026 (Phase 4 – Rechtstexte, Abgleich Code)
+
+Gebaut: `/impressum/`, `/datenschutz/` (aus `content/rechtliches/*.md`, unverändert),
+`/bestaetigt/` (noindex, Texte aus BRIEF). Offene ⚠-Stellen werden beim Build gemeldet;
+mit `RECHTSTEXTE_STRENG=1` bricht der Build ab – in Phase 5 im Deploy-Workflow setzen.
+
+### datenschutz.md gegen newsletter.php
+
+- [x] 5 Anmeldungen pro IP und Stunde – stimmt (6. → 429).
+- [x] Keine IP an n8n/Brevo, Felder E-Mail, Seite, Download, Zeitpunkt – stimmt.
+- [x] Fehlerlog ohne E-Mail und IP – stimmt.
+- [x] Löschung: Code geändert – abgelaufene Zähler werden jetzt bei **jedem** Formularaufruf
+      gelöscht (vorher zufällig jeder 50.). Getestet in PHP 8.3.
+- [ ] **„höchstens eine Stunde lang; danach wird er gelöscht“** stimmt trotzdem nur,
+      solange das Formular benutzt wird: Ohne weiteren Aufruf bleibt eine abgelaufene Datei
+      im Temp-Ordner liegen. Entweder Text anpassen („… wird nach Ablauf der Stunde beim
+      nächsten Aufruf des Formulars gelöscht“) oder in Plesk eine stündliche Aufgabe, die
+      `resetlab-ratelimit/*.json` älter als 60 Minuten löscht. Entscheidung Heiko.
+- [ ] **„verschlüsselter Prüfwert (HMAC)“**: HMAC ist keine Verschlüsselung, sondern ein
+      Prüfwert mit geheimem Schlüssel. Vorschlag: „einen mit einem geheimen Schlüssel
+      berechneten Prüfwert (HMAC)“.
+- [ ] **„Rückschlüsse auf deine Person sind daraus nicht möglich“** ist zu stark: Wer den
+      Schlüssel (= n8n-Token in config.php) hat, kann alle IPv4-Adressen durchprobieren.
+      Vorschlag: „Ohne diesen Schlüssel lässt sich daraus keine IP-Adresse ableiten.“
+- [ ] **Abschnitt 7 nennt Pinterest und Instagram** – im Footer ist nur Pinterest verlinkt.
+      Instagram-Link ergänzen (Profil @resetlab.hub) oder Text auf Pinterest kürzen.
+
+### impressum.md
+
+- [ ] **USt-IdNr. DE349928954**: Root-CLAUDE.md sagt „Kleinunternehmer … keine USt-ID“.
+      Entweder gibt es inzwischen eine (dann CLAUDE.md anpassen), oder die Zeile muss raus.
+- [ ] Partnerlink-Absatz sagt „einen Vertrag **wechselst**“, Werbehinweis und Mails sagen
+      „einen Vertrag **abschließt**“ – angleichen.
+
+### n8n-Vorlage `n8n Workflows\RESET - Newsletter\RESET - Newsletter.json` (nicht geändert)
+
+- [x] Pfad `reset/newsletter`, POST, Header Auth, Respond „lastNode“ – passt zu newsletter.php.
+- [x] Liest `body.email` – passt. `freebie`, `quelle`, `angemeldet_am` werden angenommen,
+      aber nicht genutzt (kein Fehler; QUELLE-Attribut in Brevo damit nicht gesetzt).
+- [x] `redirectionUrl` = https://roadmapforyourfuture.de/bestaetigt/ – Seite existiert jetzt.
+- [ ] **Header-Name steht nicht in der JSON**, sondern im Credential: beim Anlegen von
+      „RESET – Webhook-Token“ Name exakt `X-Webhook-Token`.
+- [ ] **Keine Credentials verknüpft** (Webhook und Brevo-Node): nach dem Import beide auswählen.
+- [ ] `liste_id` und `vorlage_id` stehen auf `0` – bis sie eingetragen sind, lehnt Brevo ab
+      und jede Anmeldung landet per Rückfall-Mail bei dir.
+- [ ] **Keine Tags** – laut Root-CLAUDE.md Tag je Projekt, hier `RESET`.
+- [ ] Ungültige E-Mail → „Abbruch“ (Stop and Error) → n8n antwortet 500 → newsletter.php
+      schickt die Rückfall-Mail. Selten, weil PHP vorher prüft; nur zur Info.

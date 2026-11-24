@@ -43,7 +43,13 @@ Das ist nötig, um die Seite auszuliefern und Angriffe zu erkennen. Rechtsgrundl
 
 Wenn du dich für den Tracker bzw. Newsletter anmeldest, verarbeiten wir deine **E-Mail-Adresse**. Sie wird von unserem Formular an ein Automatisierungssystem (n8n) übergeben, das auf einem von uns gemieteten Server bei one.com (One.com A/S, Dänemark; Rechenzentrum in der EU) läuft, und von dort an unseren Versanddienstleister Brevo. Mit one.com besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. ⚠ *Anschrift von One.com A/S aus dem Kundenkonto/der Rechnung übernehmen; Rechenzentrumsstandort des gebuchten Servers bestätigen.*
 
-Du bekommst zuerst eine E-Mail mit einem Bestätigungslink (**Double-Opt-in**). Erst wenn du darauf klickst, bist du angemeldet. Wir speichern Zeitpunkt der Anmeldung und der Bestätigung sowie die dabei verwendete IP-Adresse, um die Anmeldung nachweisen zu können.
+Außer der E-Mail-Adresse übermitteln wir nur, über welche Seite du dich angemeldet hast, welchen Download du angefordert hast und den Zeitpunkt. Deine IP-Adresse geben wir dabei nicht weiter.
+
+Du bekommst zuerst eine E-Mail mit einem Bestätigungslink (**Double-Opt-in**). Erst wenn du darauf klickst, bist du angemeldet. Brevo speichert den Zeitpunkt der Anmeldung und der Bestätigung sowie die IP-Adresse beim Bestätigungsklick, damit wir die Einwilligung nachweisen können (Art. 7 Abs. 1 DSGVO).
+
+### Schutz vor Missbrauch
+
+Damit niemand das Formular massenhaft mit fremden Adressen füllt, lassen wir pro Anschluss höchstens fünf Anmeldungen pro Stunde zu. Dafür speichert unser Server keine IP-Adresse im Klartext, sondern nur einen verschlüsselten Prüfwert (HMAC) daraus, und zwar höchstens eine Stunde lang; danach wird er gelöscht. Rückschlüsse auf deine Person sind daraus nicht möglich. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am Schutz vor Missbrauch). Fehlerprotokolle des Formulars enthalten weder E-Mail- noch IP-Adressen.
 
 ### Was bekommst du?
 
