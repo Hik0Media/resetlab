@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import type { ComponentProps, ReactNode } from "react";
+import { Children, cloneElement, isValidElement } from "react";
+import type { ComponentProps, ReactElement, ReactNode } from "react";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import FreebieBox from "@/components/FreebieBox";
@@ -56,10 +57,44 @@ function pruefen(slug: string, inhalt: string, links: string[], pin: string): bo
   return imText.some(istAktiv);
 }
 
-function Tabelle(props: ComponentProps<"table">) {
+// Reiner Text eines React-Knotens (für die Spaltenköpfe).
+function text(knoten: ReactNode): string {
+  if (typeof knoten === "string" || typeof knoten === "number") return String(knoten);
+  if (Array.isArray(knoten)) return knoten.map(text).join("");
+  if (isValidElement<{ children?: ReactNode }>(knoten)) return text(knoten.props.children);
+  return "";
+}
+
+type MitKindern = { children?: ReactNode };
+
+/**
+ * Tabelle aus dem Markdown. Jede Zelle bekommt ihren Spaltenkopf als data-label,
+ * damit die Zeilen am Handy als Karten erscheinen (CSS .tabelle, max-width 640px).
+ */
+function Tabelle({ children, ...rest }: ComponentProps<"table">) {
+  const teile = Children.toArray(children).filter(isValidElement<MitKindern>);
+  const kopf = teile.find((t) => t.type === "thead");
+  const zeileKopf = kopf && Children.toArray(kopf.props.children).find(isValidElement<MitKindern>);
+  const labels = zeileKopf
+    ? Children.toArray(zeileKopf.props.children).filter(isValidElement<MitKindern>).map((th) => text(th.props.children))
+    : [];
+
+  const mitLabels = teile.map((teil) => {
+    if (teil.type !== "tbody") return teil;
+    const zeilen = Children.toArray(teil.props.children)
+      .filter(isValidElement<MitKindern>)
+      .map((tr) => {
+        const zellen = Children.toArray(tr.props.children)
+          .filter(isValidElement<MitKindern>)
+          .map((td, i) => cloneElement(td as ReactElement<Record<string, unknown>>, { "data-label": labels[i] ?? "" }));
+        return cloneElement(tr, {}, zellen);
+      });
+    return cloneElement(teil, {}, zeilen);
+  });
+
   return (
     <div className="tabelle">
-      <table {...props} />
+      <table {...rest}>{mitLabels}</table>
     </div>
   );
 }
@@ -82,7 +117,7 @@ export default async function Themenseite({ params }: Props) {
   const components = {
     PartnerLink: PartnerZeile,
     Werbehinweis: () => <Werbehinweis sichtbar={werbungSichtbar} />,
-    Freebie: ({ id }: { id: string }) => <FreebieBox id={id} />,
+    Freebie: ({ id }: { id: string }) => <FreebieBox id={id} quelle={`/${slug}/`} />,
     table: Tabelle,
   };
 

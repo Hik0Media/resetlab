@@ -33,7 +33,7 @@ export default function Startseite() {
               Mit 1 € anfangen, nach einem Jahr 1.378 € haben. Hol dir den Tracker für die
               52-Wochen-Challenge – zum Ausdrucken und Abhaken.
             </p>
-            <Anmeldung />
+            <Anmeldung quelle="/" />
           </div>
           <div className="vorschau">
             <img

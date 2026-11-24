@@ -15,7 +15,7 @@ export default function Fuss() {
             Pinterest
           </a>
         </nav>
-        <span>© 2026 RESET LAB · Made by HS Media</span>
+        <span>© 2026 RESET LAB</span>
       </div>
     </footer>
   );

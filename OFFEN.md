@@ -54,7 +54,7 @@ oder entfernen.
 - [ ] n8n: Workflow `RESET – Newsletter`, eigenes Token
 - [ ] Brevo-API-Schlüssel als Credential in n8n (nur dort)
 - [x] Schrift: nur **Inter** (400/600/700/800), woff2 liegen in `pins/fonts/` – nach `public/fonts/` kopieren
-- [ ] GitHub-Repository **Resetlab** ist angelegt (24.11.) – lokales Repo als origin verbinden und pushen
+- [x] GitHub-Repository: entschieden **Hik0Media/resetlab** (privat), nicht hsmedia-services. Remote umstellen und pushen.
 - [ ] Alte WordPress-Adressen für die 301-Tabelle sammeln (`/die-resetlab-toolbox/` → `/`)
 
 ### Pinterest
@@ -127,3 +127,47 @@ oder entfernen.
 - [ ] Plesk: Protokollrotation der Domain auf 7 Tage stellen, dann ⚠ in datenschutz.md durch „7 Tage“ ersetzen.
 - [x] Phase 2 Rückfragen (24.11.): stand → 2026-11-24, Formular auf allen Themenseiten mit <Freebie>, Werbehinweis allgemein (auch Mail-Serie angepasst), PDF bewusst öffentlich, Footer ohne „Made by HS Media“.
 - [ ] Vor Go-live auf dem Server prüfen: Next-Prefetch-Dateien `__next.$d$slug.__PAGE__.txt` lieferten in der lokalen Vorschau 404 (Konsole), Seiten selbst ok.
+
+## Stand 24.11.2026 (Phase 3 – Newsletter)
+
+Handler `public/api/newsletter.php` ist fertig und in PHP 8.3 (Docker) getestet:
+Erfolg → 303 auf `/danke/`, Honigtopf → still `/danke/`, ungültige Adresse → 400,
+6. Anmeldung pro IP und Stunde → 429, n8n weg → `mail()` an `fallback_mail` → `/danke/`,
+n8n weg **und** `mail()` scheitert → 502-Fehlerseite, `config.php` fehlt → 503.
+
+### Was Heiko in n8n anlegen muss – Workflow `RESET – Newsletter`
+
+- [ ] **Tag** `RESET`. Eigenes Token, nur für RESET LAB (nicht das HKL-Token).
+- [ ] **Credential „RESET – Webhook-Token“** (Typ *Header Auth*):
+      Name `X-Webhook-Token`, Wert = langes Zufallstoken (z. B. `openssl rand -hex 32`).
+- [ ] **Credential „RESET – Brevo“**: Brevo-API-Schlüssel, nur hier, nirgends sonst.
+- [ ] **Node 1 – Webhook:** Methode `POST`, Pfad mit Kundenkürzel, z. B. `reset/newsletter`,
+      Authentication = *Header Auth* mit dem Credential oben.
+      *Respond* = **„When Last Node Finishes“** – wichtig: Nur so bekommt der PHP-Handler
+      einen Fehler zurück, wenn Brevo scheitert, und greift auf `mail()` zurück.
+- [ ] Eingehende Daten (JSON):
+      `email`, `freebie` (`52-wochen-tracker-2027`), `quelle` (z. B. `/spar-challenges/`),
+      `angemeldet_am` (ISO-8601, Europe/Berlin). Keine IP-Adresse.
+- [ ] **Node 2 – HTTP Request an Brevo** (Double-Opt-in):
+      `POST https://api.brevo.com/v3/contacts/doubleOptinConfirmation`, Header `api-key` aus dem Credential, Body:
+      `email`, `includeListIds` = [ID der Liste „RESET LAB – Tracker 2027“],
+      `templateId` = ID der DOI-Vorlage, `redirectionUrl` = Seite nach dem Bestätigungsklick (siehe Frage unten),
+      `attributes` optional `QUELLE` = `quelle` (Attribut vorher in Brevo anlegen).
+- [ ] Production-URL des Webhooks + Token in `_private/config.php` auf dem Server eintragen
+      (Vorlage `_private/config.php.beispiel`), dazu `fallback_mail` und `fallback_from`
+      (Absender muss zur Domain passen, z. B. `kontakt@roadmapforyourfuture.de`).
+- [ ] Workflow als JSON nach `E:\KI Business Zentrale\n8n Workflows\` exportieren.
+- [ ] Test: einmal anmelden → DOI-Mail kommt; einmal mit falschem Token in der config → Rückfall-Mail kommt.
+
+### Fragen / Folgen für Phase 4
+
+- [ ] **`redirectionUrl` nach der Bestätigung:** Eine Seite „Bestätigt – dein Tracker kommt gleich“
+      gibt es laut BRIEF nicht. Vorschlag: auf `/52-wochen-challenge/` leiten, oder eine Seite
+      `/bestaetigt/` ergänzen (dann BRIEF anpassen).
+- [ ] **datenschutz.md, Abschnitt Newsletter:** Dort steht, dass die IP-Adresse bei der Anmeldung
+      gespeichert wird. Der Handler gibt **keine** IP an n8n/Brevo weiter; Brevo protokolliert die IP
+      beim **Bestätigungsklick**. Satz in Phase 4 entsprechend am Code ausrichten.
+- [ ] **datenschutz.md ergänzen:** Rate-Limit speichert eine Stunde lang einen HMAC der IP-Adresse
+      (keine Klartext-IP) im Temp-Ordner des Servers; Fehlerlog enthält weder E-Mail noch IP.
+- [ ] Rückfall-Fall: Die DOI-Mail kommt erst, wenn Heiko die Adresse von Hand in Brevo einträgt.
+      Die Danke-Seite sagt „Wir haben dir gerade eine Mail geschickt“ – stimmt dann nur verzögert.

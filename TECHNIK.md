@@ -104,7 +104,8 @@ Neu prüfen, wenn die Liste Brevos kostenlosen Rahmen sprengt.
 ## Deployment
 
 GitHub Actions, lftp über FTPS auf netcup, Push auf `main` = live.
-Repository: GitHub **Resetlab** (privat), Branch `main`.
+Repository: GitHub **Hik0Media/resetlab** (privat), Branch `main`. Nicht in der
+HS-Media-Organisation; Deploy-Secrets (FTPS netcup) kommen in dieses Repo.
 Workflow und Stolpersteine von `zurkuez-redesign\TECHNIK.md` übernehmen.
 `_private/` wird nicht gespiegelt.
 

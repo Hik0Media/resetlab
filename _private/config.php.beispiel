@@ -1,14 +1,24 @@
 <?php
 // Vorlage für _private/config.php – KEINE echten Werte hier eintragen.
-// Echte Datei: _private/config.php, liegt auf dem Server AUSSERHALB von
-// httpdocs, wird nie committet und nie per Deployment gespiegelt.
+//
+// Echte Datei auf dem Server:  <Domain-Root>/_private/config.php
+// also NEBEN httpdocs/, nicht darin. public/api/newsletter.php sucht nur dort.
+// Wird nie committet und nie per Deployment gespiegelt – von Hand per FTP ablegen.
 // Eigenes Token nur für RESET LAB, nicht mit anderen Projekten teilen.
 
 return [
-    // n8n-Webhook des Workflows "RESET – Newsletter"
+    // Production-URL des n8n-Webhooks "RESET – Newsletter" (Pfad enthält "reset")
     'n8n_url'   => 'https://n8n.example.invalid/webhook/reset/newsletter',
-    // Wird als Header X-Webhook-Token mitgeschickt
-    'n8n_token' => 'HIER-TOKEN-EINTRAGEN',
-    // Rückfallebene: Empfänger für mail(), wenn n8n nicht antwortet
+
+    // Wird als Header X-Webhook-Token mitgeschickt (in n8n: Header Auth)
+    'n8n_token' => 'HIER-LANGES-ZUFALLSTOKEN-EINTRAGEN',
+
+    // Rückfallebene: Empfänger der mail(), wenn n8n nicht antwortet
     'fallback_mail' => 'empfaenger@example.invalid',
+
+    // Absender der Rückfall-Mail, muss zur Domain passen (SPF)
+    'fallback_from' => 'absender@example.invalid',
+
+    // Optional: Ordner für Rate-Limit-Zähler. Leer = PHP-Temp/resetlab-ratelimit
+    'rate_limit_dir' => '',
 ];

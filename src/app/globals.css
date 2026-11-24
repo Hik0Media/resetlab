@@ -118,7 +118,7 @@ footer .logo span{font-size:13px} footer nav{gap:22px;font-weight:500;flex-wrap:
 .text .partner a{display:inline-block;font-weight:700;color:var(--terra-dunkel);text-decoration:none;border-bottom:2px solid var(--terra)}
 .text .partner a:hover{color:var(--navy)}
 .tabelle{overflow-x:auto;margin:24px 0;border-top:2px solid var(--navy)}
-.tabelle table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.tabelle table{border-collapse:collapse;width:100%;font-size:15px} /* kein tabular-nums: Inter macht damit auch Bindestriche ziffernbreit */
 .tabelle th,.tabelle td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--linie);vertical-align:top}
 .tabelle th{font-weight:700;white-space:nowrap}
 .freebie{display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:center;padding:32px;margin:40px 0;border-radius:4px}
@@ -130,3 +130,14 @@ footer .logo span{font-size:13px} footer nav{gap:22px;font-weight:500;flex-wrap:
 @media(max-width:640px){.freebie{grid-template-columns:1fr;padding:24px}.freebie img{width:120px}}
 .pin{margin:56px 0 0}
 .pin img{width:min(320px,100%);border-radius:3px}
+/* Tabellen am Handy als Karten: Spaltenkopf steht vor jedem Wert */
+@media(max-width:640px){
+  .tabelle{overflow:visible;border-top:0}
+  .tabelle table,.tabelle tbody,.tabelle tr,.tabelle td{display:block;width:100%}
+  .tabelle thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .tabelle tr{border-top:2px solid var(--navy);padding:6px 0 10px}
+  .tabelle td{display:grid;grid-template-columns:42% 1fr;gap:12px;padding:6px 0;border-bottom:0}
+  .tabelle td::before{content:attr(data-label);font-weight:700;color:var(--grau);font-size:13px}
+  .tabelle td:first-child{font-weight:800;font-size:17px;grid-template-columns:1fr}
+  .tabelle td:first-child::before{display:none}
+}
