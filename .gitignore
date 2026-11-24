@@ -1,0 +1,24 @@
+# Abhängigkeiten
+/node_modules
+
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Geheimnisse – liegen außerhalb von httpdocs und nie im Repository.
+# Nur die Beispieldatei ohne echte Werte darf rein.
+_private/*
+!_private/config.php.beispiel
+config.php
+*.bak
+.env
+.env*.local
+
+# Sonstiges
+.DS_Store
+npm-debug.log*
+
+# Claude Code – lokale Einstellungen
+.claude/settings.local.json

@@ -1,0 +1,82 @@
+{
+  "_hinweis": "Alle Partnerlinks der Seite. status: aktiv = Link vorhanden und geprüft; offen = Programm beantragt/fehlt, Seite zeigt den Link erst bei 'aktiv'. Provisionen sind Stand der Recherche und vor Einbau im Dashboard zu prüfen.",
+  "c24-girokonto": {
+    "name": "C24 Girokonto mit Unterkonten",
+    "programm": "CHECK24-Partnerprogramm (direkt, Partner-ID 1167947)",
+    "url": "https://a.check24.net/misc/click.php?pid=1167947&aid=18&deep=c24bank&cat=14",
+    "status": "aktiv",
+    "geprueft": "2026-11-24",
+    "provision": "50,00 € pro Sale",
+    "notiz": "Direktlink aus dem Partnerbereich bestätigt (identisch mit altem Link)."
+  },
+  "tagesgeld-vergleich": {
+    "name": "Tagesgeld-Angebote",
+    "programm": "Awin (z. B. 1822direkt, DKB) oder financeAds",
+    "url": "",
+    "status": "offen",
+    "geprueft": "",
+    "notiz": "Laut Awin-Profilen: 1822direkt Tagesgeld 30 €/Neukunde, DKB Tagesgeld 30 €. Wartet auf Freischaltung."
+  },
+  "strom-vergleich": {
+    "name": "Stromvergleich",
+    "programm": "CHECK24-Partnerprogramm (direkt, Partner-ID 1167947)",
+    "url": "https://a.check24.net/misc/click.php?pid=1167947&aid=18&deep=stromanbieter-wechseln&cat=1",
+    "status": "aktiv",
+    "geprueft": "2026-11-24",
+    "provision": "20,00 € pro Lead, stornofrei",
+    "notiz": ""
+  },
+  "budget-app": {
+    "name": "Budget-App (Finanzguru)",
+    "programm": "Awin",
+    "url": "",
+    "status": "offen",
+    "geprueft": "",
+    "notiz": "Laut Awin-Profil: 12 € pro Registrierung mit verknüpftem Konto."
+  },
+  "amazon-spar-umschlaege": {
+    "name": "Spar-Umschläge / Budget-Ordner",
+    "programm": "Amazon PartnerNet",
+    "url": "",
+    "status": "offen",
+    "geprueft": "",
+    "notiz": "Konkretes Produkt mit guten Bewertungen auswählen, sobald Tracking-ID bekannt."
+  },
+  "oekostrom-vergleich": {
+    "name": "Ökostromvergleich",
+    "programm": "CHECK24-Partnerprogramm (direkt, Partner-ID 1167947)",
+    "url": "https://a.check24.net/misc/click.php?pid=1167947&aid=18&deep=oekostrom&cat=5",
+    "status": "aktiv",
+    "geprueft": "2026-11-24",
+    "provision": "20,00 € pro Lead, stornofrei (Strom)",
+    "notiz": ""
+  },
+  "gas-vergleich": {
+    "name": "Gasvergleich",
+    "programm": "CHECK24-Partnerprogramm (direkt, Partner-ID 1167947)",
+    "url": "https://a.check24.net/misc/click.php?pid=1167947&aid=18&deep=gasanbieter-wechseln&cat=3",
+    "status": "aktiv",
+    "geprueft": "2026-11-24",
+    "provision": "20,00 € pro Lead, stornofrei",
+    "notiz": ""
+  },
+  "dsl-vergleich": {
+    "name": "DSL-Vergleich",
+    "programm": "CHECK24-Partnerprogramm (direkt, Partner-ID 1167947)",
+    "url": "https://a.check24.net/misc/click.php?pid=1167947&aid=18&deep=dsl-anbieterwechsel&cat=4",
+    "status": "aktiv",
+    "geprueft": "2026-11-24",
+    "provision": "45,00–72,50 € pro Sale je Anbieter",
+    "notiz": ""
+  },
+  "handy-vergleich": {
+    "name": "Handytarif-Vergleich",
+    "programm": "CHECK24-Partnerprogramm (direkt, Partner-ID 1167947)",
+    "url": "https://a.check24.net/misc/click.php?pid=1167947&aid=18&deep=handytarife&cat=7",
+    "status": "aktiv",
+    "geprueft": "2026-11-24",
+    "provision": "SIM-Only 24 Mon. 30,00 €, 1–12 Mon. 15,00 €, Prepaid 5,00 € pro Sale",
+    "notiz": ""
+  },
+  "_regeln_check24": "Nicht erlaubt laut Partnerbereich 'Wichtige Hinweise' (24.11.2026): TÜV- oder andere CHECK24-Siegel, Aussagen wie 'ohne SCHUFA'/'SCHUFA-frei', Texte/Grafiken/Bilder von CHECK24 übernehmen, Markenname CHECK24 in eigener URL, SEA auf CHECK24-Marken. Affiliate-Hinweis auf der Seite empfohlen."
+}
