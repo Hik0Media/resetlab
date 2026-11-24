@@ -44,8 +44,8 @@ Seite `/bestaetigt/` (noindex), Aufbau wie `/danke/`:
 - Label „Geschafft“, H1 „Du bist dabei. Hier ist dein Tracker.“
 - Button „Tracker herunterladen (PDF)“ → `/downloads/52-wochen-challenge-2027.pdf`
 - Text: „Den Link bekommst du auch per Mail, falls du ihn später brauchst. In den
-  nächsten drei Wochen schicke ich dir ein paar kurze Mails, damit du dranbleibst
-  – abmelden kannst du dich jederzeit mit einem Klick.“
+  nächsten drei Wochen schicke ich dir ein paar kurze Mails, damit du dranbleibst,
+  danach etwa eine im Monat – abmelden kannst du dich jederzeit mit einem Klick.“
 - Link „Wie die 52-Wochen-Challenge funktioniert →“ auf `/52-wochen-challenge/`.
 
 Footer: nur „© 2026 RESET LAB“ – kein Hinweis auf HS Media (strikte Trennung).

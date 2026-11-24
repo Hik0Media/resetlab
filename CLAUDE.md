@@ -80,3 +80,37 @@ Newsletter-Handler. Begründung in `TECHNIK.md`.
 - [ ] Jede Themenseite hat ein Pinterest-taugliches Hochformatbild (2:3)
 - [ ] 301-Umleitungen von den alten WordPress-Adressen
 - [ ] `config.php` nicht im Repository
+
+## Selbstständig arbeiten (ab 24.11.2026)
+
+Heiko will kein Hin-und-her-Kopieren mehr. Du arbeitest die Phasen in
+START.md der Reihe nach ab und entscheidest selbst. Ablauf je Phase:
+
+1. Bauen.
+2. Subagent **pruefer** aufrufen.
+3. Alles aus „Selbst lösbar“ beheben und erneut prüfen, bis er nichts
+   mehr findet (höchstens drei Runden).
+4. **Kette nachziehen:** Jede Entscheidung, die du triffst oder änderst,
+   sofort in alle betroffenen Dateien eintragen (BRIEF, DESIGN, TECHNIK,
+   START, OFFEN, CLAUDE.md, entwurf/). Keine Datei darf einer anderen
+   widersprechen.
+5. Committen und pushen (nie force).
+6. Nächste Phase.
+
+**Du entscheidest selbst** über Texte, Inhalte, Gestaltung, Formulierungen
+der Rechtstexte (am Code ausgerichtet, nichts behaupten, was der Code nicht
+tut), Seitenaufbau und technische Umsetzung. Heiko hat Inhalte und Texte
+ausdrücklich an Claude abgegeben. Maßstab: BRIEF.md, CONTENT-STRATEGIE.md,
+DESIGN.md. Bei zwei gleichwertigen Wegen den einfacheren nehmen und in
+OFFEN.md eine Zeile „entschieden: …“ notieren.
+
+**Du hältst nur an** für Dinge, die ausschließlich Heiko kann: Zugangsdaten
+und Secrets, Verträge (AV), Geld, Bewerbungen bei Partnerprogrammen, Fakten
+über ihn oder seine Server, Löschen auf GitHub und das erste Live-Schalten
+auf die echte Domain. Diese Punkte sammelst du in OFFEN.md unter
+**„## Nur Heiko“** – als Checkliste mit Ort und Klickweg – und arbeitest am
+Rest weiter, statt zu warten.
+
+**Am Ende** eine kurze Meldung: eine Zeile je fertiger Phase und
+„Nur Heiko: siehe OFFEN.md“. Keine Rückfragen, die du mit den Dokumenten
+selbst beantworten kannst.

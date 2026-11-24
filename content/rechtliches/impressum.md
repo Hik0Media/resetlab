@@ -24,7 +24,7 @@ Heiko Stricker, Anschrift wie oben
 
 ## Hinweis zu Partnerlinks
 
-RESET LAB finanziert sich über Partnerlinks. Mit * gekennzeichnete Links sind Werbelinks: Wenn du darüber ein Konto eröffnest, einen Vertrag wechselst oder etwas kaufst, erhalten wir eine Provision. Für dich ändert sich am Preis nichts. Die Inhalte dieser Seite sind allgemeine Informationen und keine Anlage-, Steuer- oder Rechtsberatung.
+RESET LAB finanziert sich über Partnerlinks. Mit * gekennzeichnete Links sind Werbelinks: Wenn du darüber ein Konto eröffnest, einen Vertrag abschließt oder etwas kaufst, erhalten wir eine Provision. Für dich ändert sich am Preis nichts. Die Inhalte dieser Seite sind allgemeine Informationen und keine Anlage-, Steuer- oder Rechtsberatung.
 
 ## Verbraucherstreitbeilegung
 

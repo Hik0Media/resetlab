@@ -24,8 +24,8 @@ export default function Bestaetigt() {
         </p>
         <p className="lead">
           Den Link bekommst du auch per Mail, falls du ihn später brauchst. In den nächsten drei
-          Wochen schicke ich dir ein paar kurze Mails, damit du dranbleibst – abmelden kannst du
-          dich jederzeit mit einem Klick.
+          Wochen schicke ich dir ein paar kurze Mails, damit du dranbleibst, danach etwa eine im
+          Monat – abmelden kannst du dich jederzeit mit einem Klick.
         </p>
         <p>
           <Link href="/52-wochen-challenge/">Wie die 52-Wochen-Challenge funktioniert →</Link>

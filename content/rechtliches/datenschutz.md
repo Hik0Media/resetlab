@@ -8,7 +8,7 @@ pruefen: "Vor Go-live gegen den gebauten Code prüfen (CLAUDE.md: nur behaupten,
 
 Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Website ist:
 
-HS-Media, Inhaber Heiko Stricker
+Heiko Stricker
 Kasinostraße 17, 53840 Troisdorf
 E-Mail: kontakt@roadmapforyourfuture.de
 
@@ -19,7 +19,7 @@ Ein Datenschutzbeauftragter ist nicht bestellt, weil keine gesetzliche Pflicht d
 - Diese Website setzt **keine Cookies** und nutzt **keine Analyse- oder Werbe-Tools** (kein Google Analytics, kein Pinterest-Tag, kein Meta-Pixel).
 - Schriften werden **von unserem eigenen Server** geladen, nicht von Google.
 - Beim Aufruf der Seite werden **keine Daten an Dritte** übertragen.
-- Personenbezogene Daten verarbeiten wir nur, wenn du dich für den Newsletter anmeldest oder uns schreibst.
+- Abgesehen von den Server-Logfiles (Abschnitt 3) verarbeiten wir personenbezogene Daten nur, wenn du dich für den Newsletter anmeldest oder uns schreibst.
 - Wenn du auf einen **Partnerlink** klickst, verlässt du unsere Seite. Was danach beim Partner passiert, regelt dessen Datenschutzerklärung (siehe Abschnitt 6).
 
 ## 3. Hosting und Server-Logfiles
@@ -41,7 +41,7 @@ Das ist nötig, um die Seite auszuliefern und Angriffe zu erkennen. Rechtsgrundl
 
 ### Was passiert bei der Anmeldung?
 
-Wenn du dich für den Tracker bzw. Newsletter anmeldest, verarbeiten wir deine **E-Mail-Adresse**. Sie wird von unserem Formular an ein Automatisierungssystem (n8n) übergeben, das auf einem von uns gemieteten Server bei one.com (One.com A/S, Dänemark; Rechenzentrum in der EU) läuft, und von dort an unseren Versanddienstleister Brevo. Mit one.com besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. ⚠ *Anschrift von One.com A/S aus dem Kundenkonto/der Rechnung übernehmen; Rechenzentrumsstandort des gebuchten Servers bestätigen.*
+Wenn du dich für den Tracker bzw. Newsletter anmeldest, verarbeiten wir deine **E-Mail-Adresse**. Sie wird von unserem Formular an ein Automatisierungssystem (n8n) übergeben, das auf einem von uns gemieteten Server bei one.com (One.com A/S, Dänemark; Rechenzentrum in der EU) läuft, und von dort an unseren Versanddienstleister Brevo. n8n reicht die Anmeldung nur weiter und speichert sie nicht. Mit one.com besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. ⚠ *Anschrift von One.com A/S aus dem Kundenkonto/der Rechnung übernehmen; Rechenzentrumsstandort des gebuchten Servers bestätigen.*
 
 Außer der E-Mail-Adresse übermitteln wir nur, über welche Seite du dich angemeldet hast, welchen Download du angefordert hast und den Zeitpunkt. Deine IP-Adresse geben wir dabei nicht weiter.
 
@@ -49,7 +49,7 @@ Du bekommst zuerst eine E-Mail mit einem Bestätigungslink (**Double-Opt-in**). 
 
 ### Schutz vor Missbrauch
 
-Damit niemand das Formular massenhaft mit fremden Adressen füllt, lassen wir pro Anschluss höchstens fünf Anmeldungen pro Stunde zu. Dafür speichert unser Server keine IP-Adresse im Klartext, sondern nur einen verschlüsselten Prüfwert (HMAC) daraus, und zwar höchstens eine Stunde lang; danach wird er gelöscht. Rückschlüsse auf deine Person sind daraus nicht möglich. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am Schutz vor Missbrauch). Fehlerprotokolle des Formulars enthalten weder E-Mail- noch IP-Adressen.
+Damit niemand das Formular massenhaft mit fremden Adressen füllt, lassen wir pro Anschluss höchstens fünf Anmeldungen pro Stunde zu. Dafür speichert unser Server keine IP-Adresse im Klartext, sondern nur einen mit einem geheimen Schlüssel berechneten Prüfwert (HMAC). Er wird nur eine Stunde lang berücksichtigt und danach beim nächsten gültigen Absenden des Formulars gelöscht. Die IP-Adresse selbst speichern wir dabei nicht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am Schutz vor Missbrauch). Fehlerprotokolle des Formulars enthalten weder E-Mail- noch IP-Adressen.
 
 ### Was bekommst du?
 
@@ -75,19 +75,17 @@ Wenn du uns schreibst, verarbeiten wir deine Adresse und den Inhalt deiner Nachr
 
 Einige Links auf dieser Seite und in unseren Mails sind Partnerlinks, gekennzeichnet mit *. Auf unserer Seite passiert beim Klick nichts Besonderes: Wir setzen keine Cookies und übermitteln keine Daten über dich.
 
-Du wirst zum Partner weitergeleitet, zum Beispiel zu CHECK24, zu einer Bank oder zu Amazon, teils über ein Partnernetzwerk wie Awin. **Dort** wird in der Regel ein Cookie oder eine Kennung gesetzt, damit der Partner erkennen kann, dass du von uns kommst, und uns eine Provision zahlen kann. Wir erfahren dabei nicht, wer du bist, sondern nur, dass über unseren Link ein Abschluss zustande kam.
+Du wirst zum Partner weitergeleitet, derzeit zu CHECK24 (z. B. zur C24 Bank). **Dort** wird in der Regel ein Cookie oder eine Kennung gesetzt, damit der Partner erkennen kann, dass du von uns kommst, und uns eine Provision zahlen kann. Wir erfahren dabei nicht, wer du bist, sondern nur, dass über unseren Link ein Abschluss zustande kam.
 
 Für die Verarbeitung beim Partner ist der jeweilige Partner verantwortlich. Infos findest du in dessen Datenschutzerklärung:
 
 - CHECK24: check24.de/unternehmen/datenschutz/
-- Awin: awin.com/de/datenschutzerklarung
-- Amazon: amazon.de/gp/help/customer/display.html?nodeId=201909010
 
-⚠ *Liste an die tatsächlich eingebauten Programme anpassen (links.json, status „aktiv“).*
+Weitere Partner (z. B. über Awin oder Amazon) nehmen wir hier auf, sobald wir sie verlinken.
 
 ## 7. Links zu sozialen Netzwerken
 
-Unsere Seite verlinkt auf unsere Profile bei Pinterest und Instagram. Das sind einfache Links, keine eingebetteten Inhalte. Daten werden erst übertragen, wenn du auf einen Link klickst und die Plattform öffnest.
+Unsere Seite verlinkt auf unser Profil bei Pinterest. Das sind einfache Links, keine eingebetteten Inhalte. Daten werden erst übertragen, wenn du auf einen Link klickst und die Plattform öffnest.
 
 ## 8. Deine Rechte
 
@@ -101,7 +99,7 @@ Du hast das Recht auf
 
 Eine Mail an kontakt@roadmapforyourfuture.de genügt.
 
-Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Für uns zuständig ist die Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW). ⚠ *Aktuelle Anschrift vor Go-live auf ldi.nrw.de prüfen.*
+Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Für uns zuständig ist die Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf, poststelle@ldi.nrw.de.
 
 ## 9. Änderungen
 

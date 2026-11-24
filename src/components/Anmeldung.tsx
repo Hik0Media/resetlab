@@ -32,8 +32,10 @@ export default function Anmeldung({ quelle, freebie = "52-wochen-tracker-2027" }
         </button>
       </form>
       <span className="hint">
-        Kostenlos. Du bestätigst kurz deine Adresse, dann kommt das PDF und ein paar Mails mit
-        Tipps fürs Durchhalten. Abmelden mit einem Klick – <Link href="/datenschutz/">Datenschutz</Link>.
+        Kostenlos. Du bestätigst kurz deine Adresse, dann kommt das PDF. Danach gibt es Spar-Tipps
+        per Mail: in den ersten drei Wochen bis zu sieben, dann etwa eine im Monat – auch mit
+        Empfehlungen unserer Partner (*). Abmelden mit einem Klick –{" "}
+        <Link href="/datenschutz/">Datenschutz</Link>.
       </span>
     </>
   );

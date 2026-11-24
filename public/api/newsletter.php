@@ -98,6 +98,8 @@ function rl_wert(array $config, string $schluessel): string
 /**
  * Max. RL_RATE_MAX Anfragen pro IP in RL_RATE_WINDOW Sekunden.
  * Gespeichert wird nur ein HMAC der IP (Schlüssel = n8n-Token), keine Klartext-IP.
+ * Ohne Token kein Zähler: Ein Schlüssel aus dem Repository wäre nicht geheim
+ * (Datenschutzerklärung: "mit einem geheimen Schlüssel berechneter Prüfwert").
  * Ist der Speicher nicht nutzbar, wird nicht blockiert (lieber Anmeldung als Ausfall).
  */
 function rl_rate_limit(array $config): void
@@ -111,7 +113,11 @@ function rl_rate_limit(array $config): void
         return;
     }
 
-    $schluessel = rl_wert($config, 'n8n_token') ?: 'resetlab';
+    $schluessel = rl_wert($config, 'n8n_token');
+    if ($schluessel === '') {
+        rl_log('Rate-Limit ohne Schlüssel übersprungen (n8n_token fehlt).');
+        return;
+    }
     $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'unbekannt');
     $datei = $ordner . '/' . hash_hmac('sha256', $ip, $schluessel) . '.json';
     $jetzt = time();
@@ -139,9 +145,8 @@ function rl_rate_limit(array $config): void
     fclose($h);
 
     // Bei JEDEM Aufruf alle Zähler löschen, deren letzte Anmeldung älter als
-    // eine Stunde ist (Datenschutzerklärung: "höchstens eine Stunde").
-    // Ohne weiteren Formularaufruf bleibt eine abgelaufene Datei liegen, bis
-    // jemand das Formular wieder benutzt – siehe OFFEN.md.
+    // eine Stunde ist (Datenschutzerklärung: nach einer Stunde beim nächsten
+    // gültigen Absenden des Formulars gelöscht).
     foreach (glob($ordner . '/*.json') ?: [] as $f) {
         if ($f !== $datei && (int) @filemtime($f) < $jetzt - RL_RATE_WINDOW) {
             @unlink($f);

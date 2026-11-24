@@ -15,7 +15,7 @@ export default function Danke() {
           Bestätige deine <span className="hl">E-Mail.</span>
         </h1>
         <p className="lead">
-          In den nächsten Minuten bekommst du eine Mail mit einem Bestätigungslink. Klick darauf,
+          In der Regel bekommst du in wenigen Minuten eine Mail mit einem Bestätigungslink. Klick darauf,
           dann kommt dein Tracker. Keine Mail da? Schau im Spam-Ordner nach.
         </p>
         <p>
