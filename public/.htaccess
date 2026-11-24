@@ -1,0 +1,122 @@
+# RESET LAB – statischer Next.js-Export (out/) auf Apache, netcup/Plesk.
+# Wird mit dem Build nach httpdocs/.htaccess deployt.
+# Plesk: „Permanente SEO-sichere 301-Weiterleitung von HTTP auf HTTPS“ AUS
+# lassen, sonst wird doppelt umgeleitet (das macht Abschnitt 1).
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+AddDefaultCharset utf-8
+
+# Eigene 404-Seite aus dem Next-Export (src/app/not-found.tsx).
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # -------------------------------------------------------------------------
+  # 1. Alte WordPress-Adressen (TECHNIK.md, Umleitungen) -> 301
+  #    Laut wp-sitemap.xml (24.11.2026) gab es nur / und /die-resetlab-toolbox/.
+  #    Steht VOR der HTTPS-Regel und zeigt absolut auf https://ohne-www,
+  #    damit es genau EINE Weiterleitung ist (auch von http://www.…).
+  #    Muss VOR der PHP-Sperre stehen (/index.php/...).
+  # -------------------------------------------------------------------------
+  RewriteRule ^(index\.php/)?die-resetlab-toolbox/?$ https://roadmapforyourfuture.de/ [R=301,L,NC,QSD]
+  RewriteRule ^index\.php/?$ https://roadmapforyourfuture.de/ [R=301,L,NC,QSD]
+  # /?p=123, /?page_id=45 -> / ohne Query (QSD)
+  RewriteCond %{QUERY_STRING} (^|&)(p|page_id)=\d+(&|$) [NC]
+  RewriteRule ^$ https://roadmapforyourfuture.de/ [R=301,L,QSD]
+  # Feeds und alte Sitemaps
+  RewriteRule ^(index\.php/)?feed(/.*)?$ https://roadmapforyourfuture.de/ [R=301,L,NC,QSD]
+  RewriteRule ^(wp-sitemap.*|sitemap_index)\.xml$ https://roadmapforyourfuture.de/sitemap.xml [R=301,L,NC,QSD]
+
+  # -------------------------------------------------------------------------
+  # 2. HTTPS + ohne www, in EINEM Redirect.
+  #    Let's-Encrypt-Validierung (/.well-known/) bleibt unangetastet.
+  # -------------------------------------------------------------------------
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+?)\.?$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L,NE]
+
+  # -------------------------------------------------------------------------
+  # 3. Gesperrte Bereiche -> 404 (nicht 403: verrät nicht, dass es sie gibt)
+  # -------------------------------------------------------------------------
+  # Versteckte Dateien und Ordner (.git, .env, .htaccess …), außer .well-known.
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule (^|/)\. - [R=404,L]
+
+  # _private/ gehört nie in httpdocs – falls doch, nie ausliefern.
+  RewriteRule ^_private(/|$) - [R=404,L,NC]
+
+  # PHP nur für den Newsletter-Handler. Alles andere mit .php
+  # (wp-login.php, xmlrpc.php, Reste von WordPress) gibt 404.
+  RewriteCond %{REQUEST_URI} !^/api/newsletter\.php$
+  RewriteRule \.(php\d?|phtml|phar)(/|$) - [R=404,L,NC]
+
+  # Reste von WordPress-Ordnern (falls httpdocs nicht ganz geleert wurde)
+  RewriteRule ^wp-(admin|content|includes)(/|$) - [R=404,L,NC]
+
+  # -------------------------------------------------------------------------
+  # 4. Saubere URLs (trailingSlash: true -> /seite/index.html)
+  # -------------------------------------------------------------------------
+  # /seite/index.html -> /seite/ (nur bei direktem Aufruf, sonst Schleife)
+  RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?]
+  RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
+
+  # Next-16-Prefetch: Der Client fragt __next.<segment>.__PAGE__.txt an, der
+  # Export legt die Datei aber als __next.<segment>/__PAGE__.txt ab (intern,
+  # kein Redirect). Ohne die Regel 404 in der Konsole, Seiten laden trotzdem.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(.*/)?__next\.(.+)\.__PAGE__\.txt$ /$1__next.$2/__PAGE__.txt [L]
+
+  # /seite -> /seite/ (wenn es dazu eine exportierte Seite gibt)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.*[^/])$ /$1/ [R=301,L]
+</IfModule>
+
+# Rückfall ohne mod_rewrite: Konfiguration und Versteckte nie ausliefern.
+<FilesMatch "^(config.*\.php|\..+)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  # -------------------------------------------------------------------------
+  # 5. Sicherheits-Header
+  # -------------------------------------------------------------------------
+  # HSTS ohne includeSubDomains/preload – erst setzen, wenn alle Subdomains
+  # dauerhaft HTTPS können.
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # Keine Requests an Dritte (kein Cookie-Banner, siehe TECHNIK.md).
+  # 'unsafe-inline' für Scripts ist beim statischen Next-Export nötig
+  # (Inline-Bootstrap ohne Nonce).
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+
+  # -------------------------------------------------------------------------
+  # 6. Caching
+  # -------------------------------------------------------------------------
+  # HTML und RSC-Payloads (.txt) immer frisch prüfen -> Deployment sofort sichtbar.
+  <FilesMatch "\.(html|txt|xml)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Bilder, PDF, Schriften: 1 Woche (Dateinamen ohne Hash).
+  <FilesMatch "\.(jpe?g|png|webp|svg|ico|pdf|woff2?)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  # Next-Build-Assets haben Hashes im Namen -> 1 Jahr, unveränderlich.
+  <If "%{REQUEST_URI} =~ m#^/_next/static/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript application/json application/xml image/svg+xml
+</IfModule>

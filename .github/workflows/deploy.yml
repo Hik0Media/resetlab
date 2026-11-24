@@ -1,0 +1,91 @@
+name: Deploy to netcup
+
+# Push auf main = live auf roadmapforyourfuture.de.
+# Sicherung gegen versehentliches erstes Live-Schalten: Der Job läuft nur,
+# wenn die Repository-Variable DEPLOY_AKTIV = "ja" gesetzt ist
+# (Settings -> Secrets and variables -> Actions -> Variables). Das macht
+# Heiko erst bei der Umschaltung (README.md, Schritt 7).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Nie zwei Deployments gleichzeitig auf denselben Webspace.
+concurrency:
+  group: deploy-netcup-resetlab
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.DEPLOY_AKTIV == 'ja'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # RECHTSTEXTE_STRENG=1: Build bricht ab, solange in content/rechtliches/
+      # noch eine ⚠-Stelle steht (src/lib/rechtliches.ts). Ohne fertige
+      # Datenschutzerklärung geht nichts live.
+      - name: Build
+        env:
+          RECHTSTEXTE_STRENG: "1"
+        run: npm run build
+
+      # Sicherheitsnetz: Zugangsdaten dürfen nie im Upload-Paket landen.
+      - name: Check build output
+        run: |
+          test -f out/index.html || { echo "out/index.html fehlt"; exit 1; }
+          test -f out/.htaccess || { echo "out/.htaccess fehlt"; exit 1; }
+          test -f out/api/newsletter.php || { echo "out/api/newsletter.php fehlt"; exit 1; }
+          if find out \( -name 'config.php' -o -name 'config.*.php' -o -path '*/_private/*' \) | grep -q .; then
+            echo "config.php oder _private/ im Build-Output – Abbruch."
+            exit 1
+          fi
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      # Ziel ist ausschließlich .../httpdocs/. _private/config.php liegt eine
+      # Ebene höher (newsletter.php sucht sie dort) und wird nie angefasst.
+      # Kein --delete: Auf dem Server wird nichts gelöscht.
+      # Server: a2fc7.netcup.net (ohne hosting…-Präfix, sonst passt das
+      # Zertifikat nicht) – siehe README.md.
+      - name: Deploy via FTPS (lftp)
+        env:
+          FTP_SERVER: ${{ secrets.RESET_FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.RESET_FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.RESET_FTP_PASSWORD }}
+          FTP_REMOTE_DIR: ${{ secrets.RESET_FTP_REMOTE_DIR }}
+        run: |
+          case "$FTP_REMOTE_DIR" in
+            */httpdocs|*/httpdocs/|httpdocs|httpdocs/) ;;
+            *)
+              echo "RESET_FTP_REMOTE_DIR muss auf .../httpdocs/ zeigen (ist: '${FTP_REMOTE_DIR}') – Abbruch."
+              exit 1
+              ;;
+          esac
+          lftp -c "
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ftp:passive-mode true;
+            set ssl:verify-certificate yes;
+            set net:max-retries 5;
+            set net:reconnect-interval-base 5;
+            set net:timeout 30;
+            open --env-password -u $FTP_USERNAME $FTP_SERVER;
+            mirror --reverse --verbose --parallel=2 \
+              --exclude '(^|/)config[^/]*\.php\$' \
+              --exclude '(^|/)_private/' \
+              --exclude '^\.well-known/' \
+              ./out/ $FTP_REMOTE_DIR
+          "

@@ -1,6 +1,102 @@
 # OFFEN — RESET LAB
 
-Stand: 23. November 2026
+Stand: 24. November 2026
+
+---
+
+## Nur Heiko
+
+Alles, was ausschließlich du tun kannst. Gesammelt aus den Abschnitten
+unten – dort steht der Hintergrund. Reihenfolge = sinnvolle Abarbeitung.
+
+### Vor dem Live-Schalten
+
+- [ ] **AV-Vertrag netcup** – netcup-CCP → Stammdaten → „Vertrag zur
+      Auftragsverarbeitung“ abschließen, PDF ablegen. Danach in
+      `content/rechtliches/datenschutz.md` Abschnitt 3 das ⚠ streichen.
+- [ ] **AV-Vertrag Brevo** – Brevo → Konto (oben rechts) → Einstellungen →
+      Sicherheit/Rechtliches → DPA herunterladen, ablegen. Dazu entscheiden:
+      Öffnungs-/Klickmessung an lassen (dann bleibt der Satz) oder in Brevo aus
+      (dann Satz in Abschnitt 4 „Versanddienstleister Brevo“ kürzen). ⚠ streichen.
+- [ ] **one.com** – Kundenkonto oder Rechnung: Anschrift von One.com A/S und
+      Rechenzentrumsstandort des gebuchten Servers; DPA als PDF ablegen.
+      In datenschutz.md Abschnitt 4 eintragen, ⚠ streichen.
+- [ ] **Log-Aufbewahrung** – Plesk → Websites & Domains →
+      roadmapforyourfuture.de → Protokolle → Protokollrotation → 7 Tage.
+      In datenschutz.md Abschnitt 3 „nach 7 Tagen“ eintragen, ⚠ streichen.
+      (Solange ⚠ übrig sind, bricht der Deploy-Build ab – gewollt.)
+- [ ] **Postfach** `kontakt@roadmapforyourfuture.de` – Plesk → Mail →
+      E-Mail-Adresse erstellen. Steht im Impressum und in der Datenschutzerklärung.
+- [ ] **Brevo vorbereiten** – Kontakte → Listen → „Liste anlegen“:
+      „RESET LAB – Tracker 2027“ (ID notieren). Kampagnen → Vorlagen →
+      Double-Opt-in-Vorlage anlegen (ID notieren). Absender, Domains & IPs →
+      Absender → `kontakt@roadmapforyourfuture.de` hinzufügen, Code aus dem
+      Postfach bestätigen. **Keine** Domain-Authentifizierung in Brevo ohne
+      bewusste Entscheidung – die verlangt DKIM/`_dmarc`-Einträge, und
+      DNS-Mail-Einträge sind laut harter Regel tabu.
+- [ ] **Laufende WordPress-Seite bis zur Umschaltung** – hat kein Impressum/keine
+      Datenschutzerklärung und die „1.500 €“-Aussage (siehe „Sofort, unabhängig vom
+      Umbau“ unten). Erledigt sich mit der Umschaltung; zieht sie sich, in WordPress
+      Impressum + Datenschutz verlinken und die Aussage entfernen.
+- [ ] **Gewerbe / Firmenname** – Impressum nennt „HS-Media, Inhaber Heiko
+      Stricker“; die Root-CLAUDE.md führt RESET LAB getrennt von HS Media
+      Services. Prüfen (Gewerbeamt/Steuerberater): Deckt die Gewerbeanmeldung
+      Affiliate/Online-Marketing ab, und welcher Name steht dort? Den dann
+      exakt ins Impressum. (Datenschutz nennt als Verantwortlichen nur
+      „Heiko Stricker“ – passt in jedem Fall.)
+- [ ] **n8n** – `n8n Workflows\RESET - Newsletter\RESET - Newsletter.json`
+      importieren; Credential „RESET – Webhook-Token“ (Header Auth, Name exakt
+      `X-Webhook-Token`, eigenes Token) und „RESET – Brevo“ anlegen und in
+      beiden Nodes auswählen; `liste_id`/`vorlage_id` eintragen; Tag `RESET`;
+      Workflow-Einstellungen prüfen: „Save successful/failed executions“ =
+      *Do not save* (so steht es in der Vorlage und in der Datenschutzerklärung).
+      Aktivieren.
+- [ ] **config.php** – aus `_private/config.php.beispiel` mit echten Werten
+      auf dem Server anlegen, **neben** `httpdocs/` (README.md, Schritt 4).
+
+### Live-Schalten (README.md, Schritte 2–8)
+
+- [ ] WordPress sichern (Plesk → Backup-Manager → Vollständig), herunterladen.
+- [ ] FTP-Pfad mit FileZilla ermitteln (`a2fc7.netcup.net`).
+- [ ] Plesk-Einstellungen: PHP 8.3 als FPM-Anwendung, bereitgestellt von Apache; HTTPS-Weiterleitung in Plesk aus,
+      „Intelligente Verarbeitung statischer Dateien“ aus.
+- [ ] GitHub → Hik0Media/resetlab → Settings → Secrets and variables →
+      Actions: Secrets `RESET_FTP_SERVER`, `RESET_FTP_USERNAME`,
+      `RESET_FTP_PASSWORD`, `RESET_FTP_REMOTE_DIR`.
+- [ ] `httpdocs/` leeren (außer `.well-known/`), Variable `DEPLOY_AKTIV` = `ja`,
+      Actions → „Deploy to netcup“ → Run workflow.
+- [ ] Prüfliste README.md, Schritt 8 (inkl. Newsletter-Test und Rückfall-Test).
+
+### Nach dem Start / unabhängig
+
+- [ ] Partnerprogramme beantragen: Awin/financeAds (1822direkt, DKB,
+      Finanzguru, Tagesgeld). Freigegebene Links an Claude geben → links.json.
+- [ ] Pinterest: Domain bestätigen (Pinterest → Einstellungen → Konto
+      beanspruchen → Website; Meta-Tag oder HTML-Datei an Claude geben),
+      Boards umbauen, API-Zugang beantragen.
+- [ ] Brevo: Mail-Serie `content/mails/dein-spar-jahr.md` als Automation anlegen.
+- [ ] GitHub: altes Repo `hsmedia-services/Resetlab` löschen
+      (Settings → Danger Zone → Delete this repository).
+- [ ] `E:\Content SM\Resetlab\n8n workflows\notion_token.txt`: Token in Notion
+      neu erzeugen, in n8n-Credentials ablegen, Datei löschen.
+- [ ] Gewerbe und Steuer: Affiliate-Provisionen zählen zur
+      Kleinunternehmergrenze mit (Steuerberater).
+- [ ] Nebenbefund hsmedia-services.de: Impressum nennt noch „§ 5 TMG“/„§ 55 RStV“.
+- [ ] Nach ein paar Wochen ohne Probleme: WordPress-Datenbank in Plesk löschen.
+
+### Entschieden (Claude, 24.11.)
+
+- entschieden: Deploy läuft nur mit Repository-Variable `DEPLOY_AKTIV` = `ja` –
+  so kann kein Push vor der Umschaltung versehentlich live gehen.
+- entschieden: Deploy ohne `--delete` (wie Hauskauf-Lotse) – auf dem Server wird nie gelöscht.
+- entschieden: `/sitemap.xml` und `/robots.txt` werden mitgebaut; alte WP-Sitemaps leiten dorthin.
+- entschieden: Verantwortlicher in der Datenschutzerklärung = „Heiko Stricker“
+  (natürliche Person), Firmenname nur im Impressum.
+- entschieden: Rate-Limit ohne Token in config.php wird übersprungen, statt mit
+  öffentlichem Schlüssel zu rechnen.
+- entschieden: n8n-Vorlage speichert keine Ausführungen (E-Mail-Adressen nicht im Protokoll).
+- entschieden: Einwilligungstext am Formular nennt Häufigkeit und Partnerempfehlungen
+  (wie Datenschutz Abschnitt 4 und Mail 7).
 
 ---
 
@@ -39,7 +135,7 @@ oder entfernen.
 - [x] **Haupt-Freebie:** `freebie/52-Wochen-Challenge-2027.pdf` (neu, erzeugt mit `gen_tracker.py`). Daily Reset wird Zweit-Freebie.
 - [ ] **Brevo:** (AV-Vertrag siehe Sammelpunkt unten) (Auftragsverarbeitung) abgeschlossen?
       Double-Opt-in-Vorlage vorhanden?
-- [ ] **Root-CLAUDE.md** um RESET LAB als drittes Projekt ergänzen.
+- [x] **Root-CLAUDE.md** um RESET LAB als drittes Projekt ergänzen.
 
 ### Partnerprogramme
 
@@ -55,7 +151,7 @@ oder entfernen.
 - [ ] Brevo-API-Schlüssel als Credential in n8n (nur dort)
 - [x] Schrift: nur **Inter** (400/600/700/800), woff2 liegen in `pins/fonts/` – nach `public/fonts/` kopieren
 - [x] GitHub-Repository: entschieden **Hik0Media/resetlab** (privat), nicht hsmedia-services. Remote umstellen und pushen.
-- [ ] Alte WordPress-Adressen für die 301-Tabelle sammeln (`/die-resetlab-toolbox/` → `/`)
+- [x] erledigt 24.11. (wp-sitemap.xml: nur / und /die-resetlab-toolbox/, siehe .htaccess) – Alte WordPress-Adressen für die 301-Tabelle sammeln (`/die-resetlab-toolbox/` → `/`)
 
 ### Pinterest
 
@@ -95,7 +191,7 @@ oder entfernen.
       löschen, Token in Notion neu erzeugen.
 - [ ] Logo als SVG (Kopf + Wortmarke)
 - [x] ~~Freebie Daily Reset verkleinern~~ — entfällt, Freebie ist der 52-Wochen-Tracker (siehe BRIEF.md)
-- [ ] (alt) `Freebie - DAILY RESET.pdf` (39 MB) für den Mailversand
+- [x] entfällt (Daily Reset = Zweit-Freebie, später) – (alt) `Freebie - DAILY RESET.pdf` (39 MB) für den Mailversand
       verkleinern; `5_Min_Resetlab_Free.pdf` — welches ist aktuell?
 
 ---
@@ -108,7 +204,7 @@ oder entfernen.
 - [ ] Awin/financeAds: Programme beantragen (1822direkt, DKB, Finanzguru), Links in `content/links.json`
 - [ ] Nebenbefund: Impressum auf hsmedia-services.de nennt noch "§ 5 TMG" und "§ 55 RStV" — beide abgelöst (DDG bzw. § 18 MStV). Bei Gelegenheit anpassen.
 - [x] Mail-Serie: `content/mails/dein-spar-jahr.md` (7 Mails) – in Brevo als Automation einrichten
-- [x] Datenschutz-Entwurf: `content/rechtliches/datenschutz.md` – ⚠-Stellen klären:
+- [x] Datenschutz-Entwurf: Hoster n8n und LDI erledigt; AV netcup/Brevo/one.com und Log-Dauer → **Nur Heiko**. Ursprünglich: ⚠-Stellen klären:
       AV-Vertrag netcup + Brevo, Log-Aufbewahrung (Plesk), Hoster des n8n-Servers, LDI-NRW-Anschrift
 - [x] PDF liegt in public/downloads/ – unter `/downloads/52-wochen-challenge-2027.pdf` ausliefern (Link in Mail 1)
 
@@ -126,7 +222,7 @@ oder entfernen.
 - [ ] AV-Verträge: netcup (im CCP abschließen), Brevo (im Konto prüfen/herunterladen), one.com (DPA gilt laut one.com für EU-Kunden mit dem Hauptvertrag – als PDF ablegen).
 - [ ] Plesk: Protokollrotation der Domain auf 7 Tage stellen, dann ⚠ in datenschutz.md durch „7 Tage“ ersetzen.
 - [x] Phase 2 Rückfragen (24.11.): stand → 2026-11-24, Formular auf allen Themenseiten mit <Freebie>, Werbehinweis allgemein (auch Mail-Serie angepasst), PDF bewusst öffentlich, Footer ohne „Made by HS Media“.
-- [ ] Vor Go-live auf dem Server prüfen: Next-Prefetch-Dateien `__next.$d$slug.__PAGE__.txt` lieferten in der lokalen Vorschau 404 (Konsole), Seiten selbst ok.
+- [x] erledigt 24.11.: Rewrite in `public/.htaccess` (Datei liegt als `__next.$d$slug/__PAGE__.txt`), in Apache getestet → 200. – Vor Go-live auf dem Server prüfen: Next-Prefetch-Dateien `__next.$d$slug.__PAGE__.txt` lieferten in der lokalen Vorschau 404 (Konsole), Seiten selbst ok.
 
 ## Stand 24.11.2026 (Phase 3 – Newsletter)
 
@@ -169,7 +265,7 @@ n8n weg **und** `mail()` scheitert → 502-Fehlerseite, `config.php` fehlt → 5
       beim **Bestätigungsklick**. Satz in Phase 4 entsprechend am Code ausrichten.
 - [x] **datenschutz.md ergänzen:** ERLEDIGT 24.11. (Abschnitt „Schutz vor Missbrauch“). Rate-Limit speichert eine Stunde lang einen HMAC der IP-Adresse
       (keine Klartext-IP) im Temp-Ordner des Servers; Fehlerlog enthält weder E-Mail noch IP.
-- [ ] Rückfall-Fall: Die DOI-Mail kommt erst, wenn Heiko die Adresse von Hand in Brevo einträgt.
+- [x] entschieden 24.11.: /danke/ sagt jetzt „In der Regel … in wenigen Minuten“; Rückfall ist selten. – Rückfall-Fall: Die DOI-Mail kommt erst, wenn Heiko die Adresse von Hand in Brevo einträgt.
       Die Danke-Seite sagt „Wir haben dir gerade eine Mail geschickt“ – stimmt dann nur verzögert.
 - [ ] GitHub: altes Repo `hsmedia-services/Resetlab` löschen (Heiko, von Hand).
 
@@ -186,28 +282,28 @@ mit `RECHTSTEXTE_STRENG=1` bricht der Build ab – in Phase 5 im Deploy-Workflow
 - [x] Fehlerlog ohne E-Mail und IP – stimmt.
 - [x] Löschung: Code geändert – abgelaufene Zähler werden jetzt bei **jedem** Formularaufruf
       gelöscht (vorher zufällig jeder 50.). Getestet in PHP 8.3.
-- [ ] **„höchstens eine Stunde lang; danach wird er gelöscht“** stimmt trotzdem nur,
+- [x] erledigt 24.11.: Text angepasst („beim nächsten gültigen Absenden gelöscht“), keine Plesk-Aufgabe. – **„höchstens eine Stunde lang; danach wird er gelöscht“** stimmt trotzdem nur,
       solange das Formular benutzt wird: Ohne weiteren Aufruf bleibt eine abgelaufene Datei
       im Temp-Ordner liegen. Entweder Text anpassen („… wird nach Ablauf der Stunde beim
       nächsten Aufruf des Formulars gelöscht“) oder in Plesk eine stündliche Aufgabe, die
       `resetlab-ratelimit/*.json` älter als 60 Minuten löscht. Entscheidung Heiko.
-- [ ] **„verschlüsselter Prüfwert (HMAC)“**: HMAC ist keine Verschlüsselung, sondern ein
+- [x] erledigt 24.11. – **„verschlüsselter Prüfwert (HMAC)“**: HMAC ist keine Verschlüsselung, sondern ein
       Prüfwert mit geheimem Schlüssel. Vorschlag: „einen mit einem geheimen Schlüssel
       berechneten Prüfwert (HMAC)“.
-- [ ] **„Rückschlüsse auf deine Person sind daraus nicht möglich“** ist zu stark: Wer den
+- [x] erledigt 24.11. – **„Rückschlüsse auf deine Person sind daraus nicht möglich“** ist zu stark: Wer den
       Schlüssel (= n8n-Token in config.php) hat, kann alle IPv4-Adressen durchprobieren.
       Vorschlag: „Ohne diesen Schlüssel lässt sich daraus keine IP-Adresse ableiten.“
-- [ ] **Abschnitt 7 nennt Pinterest und Instagram** – im Footer ist nur Pinterest verlinkt.
+- [x] erledigt 24.11. (nur Pinterest) – **Abschnitt 7 nennt Pinterest und Instagram** – im Footer ist nur Pinterest verlinkt.
       Instagram-Link ergänzen (Profil @resetlab.hub) oder Text auf Pinterest kürzen.
 
 ### impressum.md
 
-- [ ] **USt-IdNr. DE349928954**: Root-CLAUDE.md sagt „Kleinunternehmer … keine USt-ID“.
+- [x] erledigt 24.11. (USt-IdNr. vorhanden, Root-CLAUDE.md angeglichen) – **USt-IdNr. DE349928954**: Root-CLAUDE.md sagt „Kleinunternehmer … keine USt-ID“.
       Entweder gibt es inzwischen eine (dann CLAUDE.md anpassen), oder die Zeile muss raus.
-- [ ] Partnerlink-Absatz sagt „einen Vertrag **wechselst**“, Werbehinweis und Mails sagen
+- [x] erledigt 24.11. – Partnerlink-Absatz sagt „einen Vertrag **wechselst**“, Werbehinweis und Mails sagen
       „einen Vertrag **abschließt**“ – angleichen.
 
-### n8n-Vorlage `n8n Workflows\RESET - Newsletter\RESET - Newsletter.json` (nicht geändert)
+### n8n-Vorlage `n8n Workflows\RESET - Newsletter\RESET - Newsletter.json` (offene Punkte → Nur Heiko)
 
 - [x] Pfad `reset/newsletter`, POST, Header Auth, Respond „lastNode“ – passt zu newsletter.php.
 - [x] Liest `body.email` – passt. `freebie`, `quelle`, `angemeldet_am` werden angenommen,
@@ -219,5 +315,23 @@ mit `RECHTSTEXTE_STRENG=1` bricht der Build ab – in Phase 5 im Deploy-Workflow
 - [ ] `liste_id` und `vorlage_id` stehen auf `0` – bis sie eingetragen sind, lehnt Brevo ab
       und jede Anmeldung landet per Rückfall-Mail bei dir.
 - [ ] **Keine Tags** – laut Root-CLAUDE.md Tag je Projekt, hier `RESET`.
-- [ ] Ungültige E-Mail → „Abbruch“ (Stop and Error) → n8n antwortet 500 → newsletter.php
+- Info: Ungültige E-Mail → „Abbruch“ (Stop and Error) → n8n antwortet 500 → newsletter.php
       schickt die Rückfall-Mail. Selten, weil PHP vorher prüft; nur zur Info.
+
+## Stand 24.11. nach Phase 4 – erledigt
+- [x] n8n-Vorlage: Ausführungen werden nicht gespeichert (settings); Datenschutz sagt das.
+- [x] Einwilligungstext am Formular, /bestaetigt/ und BRIEF: Häufigkeit + Partnerempfehlungen.
+- [x] Datenschutz: Verantwortlicher „Heiko Stricker“, Logfiles-Ausnahme in „Das Wichtigste“, Partnerabsatz nur CHECK24.
+- [x] newsletter.php: kein Rate-Limit-Zähler ohne geheimen Schlüssel.
+- [x] Rate-Limit-Sätze (HMAC = Prüfwert, Löschung bei nächster Anmeldung, keine „keine Rückschlüsse“-Aussage)
+- [x] Abschnitt 7 nur Pinterest; Partnerliste nur CHECK24 (Awin/Amazon kommen rein, sobald aktiv)
+- [x] LDI-NRW-Anschrift eingetragen; Impressum „Vertrag abschließt“; USt-IdNr. bleibt (Root-CLAUDE.md angeglichen)
+→ Verbleibende ⚠ (AV netcup, AV Brevo, one.com, Log-Dauer): siehe **Nur Heiko** oben.
+
+## Stand 24.11. (Phase 5 – Umschaltung)
+
+- [x] `.github/workflows/deploy.yml`: lftp/FTPS, `RECHTSTEXTE_STRENG=1`, Prüfung auf config/_private,
+      läuft nur mit `DEPLOY_AKTIV` = `ja`.
+- [x] `public/.htaccess`: HTTPS + ohne www, 301 aus TECHNIK.md, PHP nur `/api/newsletter.php`,
+      Sicherheits-Header, CSP ohne Dritte. In Apache 2.4 (Docker) getestet.
+- [x] `README.md`: Umschaltung Schritt für Schritt. Offene Handgriffe → **Nur Heiko** oben.

@@ -76,7 +76,7 @@ Formular (eigenes HTML)
   -> /api/newsletter.php     Honigtopf, IP-Ratenbegrenzung, Validierung
   -> n8n  RESET – Newsletter  X-Webhook-Token, eigenes Token für RESET
   -> Brevo API               Kontakt anlegen, Double-Opt-in-Vorlage
-  -> Brevo Automation        Mail-Serie "Geld-Reset"
+  -> Brevo Automation        Mail-Serie "Dein Spar-Jahr"
 Rückfallebene: mail() an Heiko, wenn n8n nicht antwortet.
 ```
 
@@ -103,19 +103,45 @@ Neu prüfen, wenn die Liste Brevos kostenlosen Rahmen sprengt.
 
 ## Deployment
 
-GitHub Actions, lftp über FTPS auf netcup, Push auf `main` = live.
-Repository: GitHub **Hik0Media/resetlab** (privat), Branch `main`. Nicht in der
-HS-Media-Organisation; Deploy-Secrets (FTPS netcup) kommen in dieses Repo.
-Workflow und Stolpersteine von `zurkuez-redesign\TECHNIK.md` übernehmen.
-`_private/` wird nicht gespiegelt.
+GitHub Actions (`.github/workflows/deploy.yml`), lftp über FTPS auf netcup,
+Push auf `main` = live. Repository: GitHub **Hik0Media/resetlab** (privat),
+Branch `main`. Nicht in der HS-Media-Organisation; eigene Deploy-Secrets
+`RESET_FTP_SERVER`, `RESET_FTP_USERNAME`, `RESET_FTP_PASSWORD`,
+`RESET_FTP_REMOTE_DIR` (muss auf `…/httpdocs/` enden).
+
+- Der Job läuft nur, wenn die Repository-Variable `DEPLOY_AKTIV` = `ja` ist.
+  Die setzt Heiko bei der Umschaltung (README.md).
+- Build mit `RECHTSTEXTE_STRENG=1`: Eine ⚠-Stelle in `content/rechtliches/`
+  bricht den Deploy ab.
+- Vor dem Upload: Abbruch, wenn `config*.php` oder `_private/` im Export liegt.
+- `mirror --reverse` **ohne `--delete`**; `_private/`, `config*.php` und
+  `.well-known/` ausgenommen.
+- Server `a2fc7.netcup.net` (nicht `hosting…a2fc7.netcup.net`, Zertifikat).
+- `_private/config.php` liegt **neben** `httpdocs/`; `newsletter.php` sucht
+  sie unter `dirname(__DIR__, 2)/_private/`.
+- Plesk: PHP 8.3+ als FPM-Anwendung, **bereitgestellt von Apache** (nicht
+  nginx – sonst greifen die `.htaccess`-Regeln für `.php` nicht).
+- Plesk: HTTPS-Weiterleitung in Plesk aus (macht die `.htaccess`),
+  „Intelligente Verarbeitung statischer Dateien“ aus (sonst fehlen die
+  Sicherheits-Header bei Dateien, die nginx direkt ausliefert).
+
+Die Umschaltung von WordPress steht Schritt für Schritt in `README.md`.
 
 ## Umleitungen (301)
+
+In `public/.htaccess`, Abschnitt 1 (vor HTTPS/www, absolute Ziele →
+genau eine Weiterleitung). Laut `wp-sitemap.xml` (abgerufen
+24.11.2026) hatte die WordPress-Seite nur `/` und `/die-resetlab-toolbox/`.
 
 | Alt | Neu |
 |---|---|
 | `/die-resetlab-toolbox/` | `/` |
-| `/index.php/die-resetlab-toolbox/` | `/` |
-| `/?p=*`, `/?page_id=*` | `/` |
+| `/index.php/die-resetlab-toolbox/`, `/index.php` | `/` |
+| `/?p=*`, `/?page_id=*` | `/` (ohne Query) |
+| `/feed/` | `/` |
+| `/wp-sitemap*.xml`, `/sitemap_index.xml` | `/sitemap.xml` |
 
-Weitere alte Adressen vor der Umschaltung aus der WordPress-Datenbank
-oder der Sitemap ziehen (siehe `OFFEN.md`).
+`wp-login.php`, `xmlrpc.php`, `/wp-admin/` usw. geben 404. PHP ist nur für
+`/api/newsletter.php` erlaubt. `/sitemap.xml` und `/robots.txt` erzeugt Next
+beim Build (`src/app/sitemap.ts`, `robots.ts`); `/danke/` und `/bestaetigt/`
+fehlen dort bewusst (noindex).
