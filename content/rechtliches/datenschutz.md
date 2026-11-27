@@ -1,6 +1,6 @@
 ---
 titel: "Datenschutzerklärung"
-stand: "2026-11-24"
+stand: "2026-11-27"
 pruefen: "Vor Go-live gegen den gebauten Code prüfen (CLAUDE.md: nur behaupten, was am Code geprüft ist). Mit ⚠ markierte Stellen sind offen."
 ---
 
@@ -24,7 +24,7 @@ Ein Datenschutzbeauftragter ist nicht bestellt, weil keine gesetzliche Pflicht d
 
 ## 3. Hosting und Server-Logfiles
 
-Die Website liegt bei der netcup GmbH, Emmy-Noether-Straße 10, 76131 Karlsruhe. Mit netcup besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. ⚠ *Abschluss im netcup-Kundenkonto prüfen.*
+Die Website liegt bei der netcup GmbH, Emmy-Noether-Straße 10, 76131 Karlsruhe. Mit netcup besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.
 
 Bei jedem Aufruf speichert der Server automatisch:
 
@@ -35,13 +35,13 @@ Bei jedem Aufruf speichert der Server automatisch:
 - Browser und Betriebssystem (User-Agent)
 - die zuvor besuchte Seite (Referrer), sofern übermittelt
 
-Das ist nötig, um die Seite auszuliefern und Angriffe zu erkennen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und stabilen Betrieb). Die Logfiles werden nach ⚠ *[Aufbewahrungsdauer aus Plesk-Einstellung, z. B. 7 Tage]* gelöscht.
+Das ist nötig, um die Seite auszuliefern und Angriffe zu erkennen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und stabilen Betrieb). Die Logfiles werden täglich rotiert und nach 7 Tagen gelöscht.
 
 ## 4. Newsletter und Gratis-Download
 
 ### Was passiert bei der Anmeldung?
 
-Wenn du dich für den Tracker bzw. Newsletter anmeldest, verarbeiten wir deine **E-Mail-Adresse**. Sie wird von unserem Formular an ein Automatisierungssystem (n8n) übergeben, das auf einem von uns gemieteten Server bei one.com (One.com A/S, Dänemark; Rechenzentrum in der EU) läuft, und von dort an unseren Versanddienstleister Brevo. n8n reicht die Anmeldung nur weiter und speichert sie nicht. Mit one.com besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. ⚠ *Anschrift von One.com A/S aus dem Kundenkonto/der Rechnung übernehmen; Rechenzentrumsstandort des gebuchten Servers bestätigen.*
+Wenn du dich für den Tracker bzw. Newsletter anmeldest, verarbeiten wir deine **E-Mail-Adresse**. Sie wird von unserem Formular an ein Automatisierungssystem (n8n) übergeben, das auf einem von uns gemieteten Server bei one.com (One.com Group AB, Carlsgatan 3, 211 20 Malmö, Schweden; Server in der EU) läuft, und von dort an unseren Versanddienstleister Brevo. n8n reicht die Anmeldung nur weiter und speichert sie nicht. Mit one.com besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.
 
 Außer der E-Mail-Adresse übermitteln wir nur, über welche Seite du dich angemeldet hast, welchen Download du angefordert hast und den Zeitpunkt. Deine IP-Adresse geben wir dabei nicht weiter.
 
@@ -61,7 +61,7 @@ Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst s
 
 ### Versanddienstleister Brevo
 
-Für den Versand nutzen wir Brevo (Brevo GmbH, Köpenicker Straße 126, 10179 Berlin). Brevo speichert deine Adresse und wertet aus, ob Mails zugestellt und geöffnet werden und welche Links angeklickt werden, damit wir den Newsletter verbessern können. Mit Brevo besteht ein Vertrag zur Auftragsverarbeitung. ⚠ *Abschluss im Brevo-Konto prüfen. Wenn die Öffnungs-/Klickmessung deaktiviert wird, den letzten Satz anpassen.*
+Für den Versand nutzen wir Brevo (Brevo GmbH, Köpenicker Straße 126, 10179 Berlin). Brevo speichert deine Adresse und wertet aus, ob Mails zugestellt und geöffnet werden und welche Links angeklickt werden, damit wir den Newsletter verbessern können. Mit Brevo besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO (Bestandteil der Brevo-Nutzungsbedingungen).
 
 ### Rückfallebene
 

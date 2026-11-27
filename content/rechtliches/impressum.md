@@ -5,8 +5,7 @@ stand: "2026-11-24"
 
 ## Angaben gemäß § 5 DDG
 
-HS-Media
-Inhaber: Heiko Stricker
+Heiko Stricker
 Kasinostraße 17
 53840 Troisdorf
 

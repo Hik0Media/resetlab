@@ -8,7 +8,7 @@ Grundlage aller Inhalte: `CONTENT-STRATEGIE.md` (Recherche vom 23.11.2026).
 ## Wer
 
 **RESET LAB** — Geld sparen & Spar-Challenges.
-Betreiber: HS-Media, Inhaber Heiko Stricker (Impressum: `content/rechtliches/impressum.md`).
+Betreiber: Heiko Stricker, Einzelunternehmer – ohne „HS-Media“, getrennt vom IT-Geschäft (Impressum: `content/rechtliches/impressum.md`).
 Domain: roadmapforyourfuture.de · Pinterest: @resetlabhub · Instagram: @resetlab.hub
 
 ## Was RESET LAB ist
@@ -17,8 +17,12 @@ Ein Ratgeber für junge Leute, bei denen am Ende des Geldes noch Monat übrig
 ist. Einstieg über Spar-Challenges und Vorlagen, danach einfache Systeme:
 eigenes Sparkonto, 3 Konten, Fixkosten einmal im Jahr prüfen, Notgroschen.
 
-Geschäftsmodell: **Affiliate.** Kostenlose Werkzeuge (Konten, Vergleiche,
-Apps) empfehlen, an der Vermittlung verdienen. Kein eigenes Produkt.
+Geschäftsmodell (seit 26.11.2026): **ein Motor, drei Kassen.** Pinterest bringt
+Besucher zu (1) eigenen digitalen Vorlagen im Etsy-Shop „RESET LAB“, (2) der
+Website mit Gratis-Tracker, Mail-Serie und Partnerlinks (Affiliate bleibt), und
+ab Frühjahr (3) Taschenbüchern über KDP. Details: `studio/BRIEFING.md`.
+Die Website bleibt werbefrei bis auf gekennzeichnete Partnerlinks und den
+Hinweis auf den eigenen Etsy-Shop.
 
 ## Zielgruppe
 

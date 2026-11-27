@@ -80,7 +80,7 @@ Formular (eigenes HTML)
 Rückfallebene: mail() an Heiko, wenn n8n nicht antwortet.
 ```
 
-n8n läuft (Docker) auf Heikos Server bei **one.com** (One.com A/S, DK).
+n8n läuft (Docker) auf Heikos Server bei **one.com** (One.com Group AB, Malmö, Schweden).
 Website liegt bei **netcup** (Plesk). Brevo: Brevo GmbH, Berlin.
 
 **Warum Brevo und nicht nur n8n:** n8n ist ein Automatisierer, kein
@@ -92,6 +92,14 @@ ein späterer Wechsel (z. B. zu selbst gehostetem listmonk mit SMTP-
 Relay) nur eine Änderung im Workflow, nicht auf der Seite.
 
 Neu prüfen, wenn die Liste Brevos kostenlosen Rahmen sprengt.
+
+## Studio (`studio/`)
+
+Arbeitsordner der Agentenkette: `recherche/`, `plan/`, `produkte/<slug>/`,
+`pins/JJJJ-MM-TT/`, `texte/`, `freigabe/`, `daten/` (CSV-Exporte), `auswertung/`.
+Wird nicht deployt (lftp spiegelt nur `out/`). Pin-Bilder für den
+Pinterest-Massenupload liegen zusätzlich unter `public/img/pins/` und sind damit
+öffentlich abrufbar. Bezahlte Produktdateien gehören nie nach `public/`.
 
 ## Kein Cookie-Banner
 

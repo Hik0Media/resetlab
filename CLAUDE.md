@@ -114,3 +114,17 @@ Rest weiter, statt zu warten.
 **Am Ende** eine kurze Meldung: eine Zeile je fertiger Phase und
 „Nur Heiko: siehe OFFEN.md“. Keine Rückfragen, die du mit den Dokumenten
 selbst beantworten kannst.
+
+## Studio und Agentenkette (ab 26.11.2026)
+
+Neben der Website gibt es das **RESET LAB Studio** in `studio/` (Etsy-Produkte,
+Pins, Texte, Auswertung). Briefing: `studio/BRIEFING.md`.
+
+- Täglicher Lauf: `/tageslauf` (`.claude/commands/tageslauf.md`) – Kette
+  trendscout → redaktion → produktbauer / pinbauer / texter → pruefer →
+  auswerter, Ergebnis ist die Freigabeliste `studio/freigabe/JJJJ-MM-TT.md`.
+- Veröffentlichen nur mit `/freigeben` und nur, was Heiko abgehakt hat.
+- Agenten liegen in `.claude/agents/`. Start beim Hochfahren:
+  `studio/start-tageslauf.cmd` (Autostart, richtet Heiko ein).
+- Für die Website gelten weiter alle Regeln oben; Studio-Agenten schreiben in
+  `content/` nur über den texter und nur mit Freigabe.

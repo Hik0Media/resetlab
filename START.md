@@ -73,6 +73,15 @@ hochladen, Reihenfolge.
 
 ---
 
+## Phase 6 — Studio (ab 26.11.2026)
+
+```
+Lies studio/BRIEFING.md und .claude/commands/tageslauf.md. Führe /tageslauf
+einmal komplett aus. Erstes Ziel der Woche: 10 Spar-Challenge-Vorlagen als
+PDF für Etsy (A4 + A6) mit Vorschaubildern und Etsy-Texten, dazu 7 Pins.
+Schreib die Freigabeliste und warte auf Heiko.
+```
+
 ## Wenn Claude Code etwas erfinden will
 
 Dann fehlt etwas in den Dokumenten. In `OFFEN.md` eintragen und Heiko

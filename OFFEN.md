@@ -6,66 +6,83 @@ Stand: 24. November 2026
 
 ## Nur Heiko
 
+- [x] **Etsy-Einstellungen** (26.11. eingerichtet, Urlaubsmodus bis erste Artikel; offen nur USt-IdNr.-Klärung): Checkliste `studio/etsy/einstellungen-checkliste.md` abarbeiten (u. a. alten Produktionspartner löschen, USt-IdNr. NICHT bei Etsy hinterlegen bis Finanzamt-Klärung).
+- [x] **Etsy-Shop ResetLabDE** (Alt-Shop umbenannt 26.11.) fertig einrichten: Shop-Info, Profil,
+      Logo, Banner aus `studio/etsy/` hochladen; Verkäuferprofil
+      gewerblich, Impressum wie Website, Kleinunternehmer § 19 UStG, AGB/Widerruf
+      für digitale Downloads hinterlegen. Shop-Name vorher auf Verfügbarkeit prüfen.
+- [ ] **Autostart:** Verknüpfung zu `studio\start-tageslauf.cmd` in den Autostart-Ordner
+      (Win+R → `shell:startup`).
+- [ ] **Exporte für den auswerter:** einmal pro Woche Etsy-Bestellungen (CSV) und
+      Pinterest Analytics (CSV) nach `studio/daten/` legen – bis n8n das übernimmt.
+- [ ] **Später:** Etsy-API-Zugang (developers.etsy.com) und Pinterest Standard Access
+      beantragen, dann veröffentlicht die Kette ohne Handarbeit.
+
 Alles, was ausschließlich du tun kannst. Gesammelt aus den Abschnitten
 unten – dort steht der Hintergrund. Reihenfolge = sinnvolle Abarbeitung.
 
 ### Vor dem Live-Schalten
 
-- [ ] **AV-Vertrag netcup** – netcup-CCP → Stammdaten → „Vertrag zur
+- [x] **AV-Vertrag netcup** – netcup-CCP → Stammdaten → „Vertrag zur
       Auftragsverarbeitung“ abschließen, PDF ablegen. Danach in
       `content/rechtliches/datenschutz.md` Abschnitt 3 das ⚠ streichen.
-- [ ] **AV-Vertrag Brevo** – Brevo → Konto (oben rechts) → Einstellungen →
+- [x] **AV-Vertrag Brevo** – Brevo → Konto (oben rechts) → Einstellungen →
       Sicherheit/Rechtliches → DPA herunterladen, ablegen. Dazu entscheiden:
       Öffnungs-/Klickmessung an lassen (dann bleibt der Satz) oder in Brevo aus
       (dann Satz in Abschnitt 4 „Versanddienstleister Brevo“ kürzen). ⚠ streichen.
-- [ ] **one.com** – Kundenkonto oder Rechnung: Anschrift von One.com A/S und
+- [x] **one.com** – Kundenkonto oder Rechnung: Anschrift von One.com A/S und
       Rechenzentrumsstandort des gebuchten Servers; DPA als PDF ablegen.
       In datenschutz.md Abschnitt 4 eintragen, ⚠ streichen.
-- [ ] **Log-Aufbewahrung** – Plesk → Websites & Domains →
+- [x] **Log-Aufbewahrung** – Plesk → Websites & Domains →
       roadmapforyourfuture.de → Protokolle → Protokollrotation → 7 Tage.
       In datenschutz.md Abschnitt 3 „nach 7 Tagen“ eintragen, ⚠ streichen.
       (Solange ⚠ übrig sind, bricht der Deploy-Build ab – gewollt.)
-- [ ] **Postfach** `kontakt@roadmapforyourfuture.de` – Plesk → Mail →
+- [X] **Postfach** `kontakt@roadmapforyourfuture.de` – Plesk → Mail →
       E-Mail-Adresse erstellen. Steht im Impressum und in der Datenschutzerklärung.
-- [ ] **Brevo vorbereiten** – Kontakte → Listen → „Liste anlegen“:
+- [x] **Brevo vorbereiten** – Kontakte → Listen → „Liste anlegen“:
       „RESET LAB – Tracker 2027“ (ID notieren). Kampagnen → Vorlagen →
       Double-Opt-in-Vorlage anlegen (ID notieren). Absender, Domains & IPs →
       Absender → `kontakt@roadmapforyourfuture.de` hinzufügen, Code aus dem
       Postfach bestätigen. **Keine** Domain-Authentifizierung in Brevo ohne
       bewusste Entscheidung – die verlangt DKIM/`_dmarc`-Einträge, und
       DNS-Mail-Einträge sind laut harter Regel tabu.
-- [ ] **Laufende WordPress-Seite bis zur Umschaltung** – hat kein Impressum/keine
+- [x] **Laufende WordPress-Seite bis zur Umschaltung** – hat kein Impressum/keine
       Datenschutzerklärung und die „1.500 €“-Aussage (siehe „Sofort, unabhängig vom
       Umbau“ unten). Erledigt sich mit der Umschaltung; zieht sie sich, in WordPress
       Impressum + Datenschutz verlinken und die Aussage entfernen.
-- [ ] **Gewerbe / Firmenname** – Impressum nennt „HS-Media, Inhaber Heiko
-      Stricker“; die Root-CLAUDE.md führt RESET LAB getrennt von HS Media
-      Services. Prüfen (Gewerbeamt/Steuerberater): Deckt die Gewerbeanmeldung
-      Affiliate/Online-Marketing ab, und welcher Name steht dort? Den dann
-      exakt ins Impressum. (Datenschutz nennt als Verantwortlichen nur
-      „Heiko Stricker“ – passt in jedem Fall.)
-- [ ] **n8n** – `n8n Workflows\RESET - Newsletter\RESET - Newsletter.json`
+- [x] **Name im Impressum:** entschieden 24.11. – nur „Heiko Stricker“ (Einzelunternehmer,
+      Firmenbezeichnung freiwillig; passt zur Trennung von HS Media und zur Datenschutzerklärung).
+- [x] **Gewerbe NEU angemeldet 24.11.2026** (Beginn 01.12.2026, IT + Immobilienkauf-Beratung + Online-Werbung) (altes Gewerbe „HS-Datentechnik“ zum 30.11.2025 abgemeldet):
+      Wirtschafts-Service-Portal.NRW → Gewerbeanmeldung Troisdorf, Beginn 01.12.2026, Nebenerwerb.
+      EIN Gewerbe für alles: IT-Dienstleistungen (HS Media), Beratung beim Immobilienkauf
+      (Hauskauf-Lotse), Internetseiten mit Online-Werbung/Affiliate-Links (RESET LAB) –
+      NICHT „Vermittlung von Versicherungen/Finanzprodukten/Darlehen“ (erlaubnispflichtig, §§ 34c/d/f GewO).
+- [x] **Finanzamt (ELSTER):** Fragebogen versendet 24.11.2026 (Kleinunternehmer). Offen: Steuernummer abwarten, USt-IdNr. im Impressum bestätigen. War: nach der Anmeldung „Fragebogen zur steuerlichen Erfassung – Einzelunternehmen“,
+      Kleinunternehmer § 19 UStG ankreuzen. USt-IdNr. im Impressum danach prüfen/aktualisieren.
+- [x] **Partnerkonten:** bei CHECK24, Awin, financeAds Steuerstatus „Kleinunternehmer § 19 UStG“
+      hinterlegen (Gutschriften ohne USt).
+- [x] **n8n** – `n8n Workflows\RESET - Newsletter\RESET - Newsletter.json`
       importieren; Credential „RESET – Webhook-Token“ (Header Auth, Name exakt
       `X-Webhook-Token`, eigenes Token) und „RESET – Brevo“ anlegen und in
       beiden Nodes auswählen; `liste_id`/`vorlage_id` eintragen; Tag `RESET`;
       Workflow-Einstellungen prüfen: „Save successful/failed executions“ =
       *Do not save* (so steht es in der Vorlage und in der Datenschutzerklärung).
       Aktivieren.
-- [ ] **config.php** – aus `_private/config.php.beispiel` mit echten Werten
+- [x] **config.php** – aus `_private/config.php.beispiel` mit echten Werten
       auf dem Server anlegen, **neben** `httpdocs/` (README.md, Schritt 4).
 
 ### Live-Schalten (README.md, Schritte 2–8)
 
-- [ ] WordPress sichern (Plesk → Backup-Manager → Vollständig), herunterladen.
-- [ ] FTP-Pfad mit FileZilla ermitteln (`a2fc7.netcup.net`).
-- [ ] Plesk-Einstellungen: PHP 8.3 als FPM-Anwendung, bereitgestellt von Apache; HTTPS-Weiterleitung in Plesk aus,
+- [x] WordPress sichern (Plesk → Backup-Manager → Vollständig), herunterladen.
+- [x] FTP-Pfad mit FileZilla ermitteln (`a2fc7.netcup.net`).
+- [x] Plesk-Einstellungen: PHP 8.3 als FPM-Anwendung, bereitgestellt von Apache; HTTPS-Weiterleitung in Plesk aus,
       „Intelligente Verarbeitung statischer Dateien“ aus.
-- [ ] GitHub → Hik0Media/resetlab → Settings → Secrets and variables →
+- [x] GitHub → Hik0Media/resetlab → Settings → Secrets and variables →
       Actions: Secrets `RESET_FTP_SERVER`, `RESET_FTP_USERNAME`,
       `RESET_FTP_PASSWORD`, `RESET_FTP_REMOTE_DIR`.
-- [ ] `httpdocs/` leeren (außer `.well-known/`), Variable `DEPLOY_AKTIV` = `ja`,
+- [x] `httpdocs/` leeren (außer `.well-known/`), Variable `DEPLOY_AKTIV` = `ja`,
       Actions → „Deploy to netcup“ → Run workflow.
-- [ ] Prüfliste README.md, Schritt 8 (inkl. Newsletter-Test und Rückfall-Test).
+- [x] Prüfliste README.md, Schritt 8 (inkl. Newsletter-Test und Rückfall-Test).
 
 ### Nach dem Start / unabhängig
 
@@ -79,8 +96,7 @@ unten – dort steht der Hintergrund. Reihenfolge = sinnvolle Abarbeitung.
       (Settings → Danger Zone → Delete this repository).
 - [ ] `E:\Content SM\Resetlab\n8n workflows\notion_token.txt`: Token in Notion
       neu erzeugen, in n8n-Credentials ablegen, Datei löschen.
-- [ ] Gewerbe und Steuer: Affiliate-Provisionen zählen zur
-      Kleinunternehmergrenze mit (Steuerberater).
+- [x] Gewerbe und Steuer: siehe „Gewerbeamt“/„Finanzamt“ oben.
 - [ ] Nebenbefund hsmedia-services.de: Impressum nennt noch „§ 5 TMG“/„§ 55 RStV“.
 - [ ] Nach ein paar Wochen ohne Probleme: WordPress-Datenbank in Plesk löschen.
 
@@ -125,7 +141,7 @@ oder entfernen.
 
 - [x] **Impressumsdaten:** erledigt 24.11. (content/rechtliches/impressum.md). Name, ladungsfähige Anschrift, E-Mail. Welche
       Anschrift, wenn der Wohnsitz ins Wohnmobil wechselt?
-- [ ] **Gewerbe und Steuer:** Affiliate-Provisionen sind gewerbliche
+- [x] **Gewerbe und Steuer:** (siehe Nur Heiko) Affiliate-Provisionen sind gewerbliche
       Einkünfte und zählen bei der Kleinunternehmergrenze mit den
       anderen Gewerben zusammen. Deckt die bestehende Gewerbeanmeldung
       "Vermittlung / Online-Marketing" ab? Mit Steuerberater klären.

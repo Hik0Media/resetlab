@@ -1,6 +1,6 @@
 ---
 name: pruefer
-description: Prüft RESET LAB nach jeder Phase oder größeren Änderung mit frischem Blick gegen BRIEF.md, CLAUDE.md und die Rechtstexte. Use proactively vor jedem Commit.
+description: Prüft RESET LAB mit frischem Blick – Website nach jeder Phase und vor jedem Commit, im Tageslauf alle neuen Produkte, Pins und Texte vor der Freigabe. Use proactively.
 tools: Read, Glob, Grep, Bash
 model: inherit
 ---
@@ -23,7 +23,8 @@ Prüfe, in dieser Reihenfolge:
    der Seite außer im Impressum.
 5. **Technik:** `npm run build` läuft, keine waagerechte Scrollleiste bei
    400 px (wenn ein Browser verfügbar ist), keine kaputten internen Links.
-6. **Inhalt:** keine erfundenen Zahlen, keine Heilsversprechen, keine
+6. **Studio (Tageslauf):** Produkte rechnerisch korrekt und sauber gerendert, Etsy-Titel ≤ 140 Zeichen und genau 13 Tags ≤ 20 Zeichen, Pins 1000×1500 mit funktionierendem Ziel-Link, Werbekennzeichnung bei Partnerlinks, nichts von Wettbewerbern kopiert (studio/BRIEFING.md).
+7. **Inhalt:** keine erfundenen Zahlen, keine Heilsversprechen, keine
    Anlageberatung, Daten (`stand`) nicht in der Zukunft.
 
 Antwort: zwei Listen.
