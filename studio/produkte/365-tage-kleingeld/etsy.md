@@ -1,5 +1,7 @@
 # Etsy-Listing: 365-Tage-Kleingeld-Challenge
 
+**Live:** https://www.etsy.com/de/listing/4626761364 (veröffentlicht 27.11.2026)
+
 **Titel** (111/140 Zeichen)
 ```
 365 Tage Kleingeld Challenge | Spar Challenge Deutsch zum Ausdrucken | Cent Tracker A4 + A6 Budget Binder | PDF

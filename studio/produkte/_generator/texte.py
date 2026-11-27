@@ -2,11 +2,11 @@ import json,csv,os
 from meta import META
 E={
 '52-wochen-challenge-2027':dict(
- titel='52 Wochen Challenge 2027 Deutsch | Spar Challenge zum Ausdrucken | A4 + A6 Budget Binder | Sparplan 1.378 € | PDF Download',
+ titel='52 Wochen Challenge 2027 Deutsch | Spar Challenge zum Ausdrucken | A4 + A6 Budget Binder | Sparplan 1378 Euro | PDF Download',
  tags=['52 wochen challenge','spar challenge','sparchallenge 2027','budget binder a6','umschlagmethode','sparplan','geld sparen','cash stuffing','budgetplaner','spar tracker','challenge deutsch','sparen vorlage','pdf zum ausdrucken'],
  intro='Mit 1 € anfangen und nach einem Jahr 1.378 € zur Seite gelegt haben: Die 52-Wochen-Challenge ist der einfachste Einstieg ins Sparen. Alle Wochen 2027 sind schon mit Datum eingetragen – du musst nur noch abhaken.'),
 '100-umschlaege-challenge':dict(
- titel='100 Umschläge Challenge Deutsch | Spar Challenge Tracker zum Ausdrucken | A4 + A6 Budget Binder | 5.050 € | PDF',
+ titel='100 Umschläge Challenge Deutsch | Spar Challenge Tracker zum Ausdrucken | A4 + A6 Budget Binder | 5050 Euro sparen | PDF',
  tags=['100 umschläge','100 envelope','spar challenge','sparchallenge','umschlagmethode','budget binder a6','cash stuffing','geld sparen','spar tracker','sparplan','budgetplaner','challenge deutsch','pdf zum ausdrucken'],
  intro='100 Felder, 1 € bis 100 €, Reihenfolge frei: Bei der 100-Umschläge-Challenge ziehst du einen Umschlag, füllst ihn und streichst das Feld durch. Wer alle schafft, hat 5.050 € gespart – wer langsamer macht, hat trotzdem jede Woche mehr.'),
 '365-tage-kleingeld':dict(
@@ -86,12 +86,17 @@ Fragen? Schreib mir einfach über Etsy – du bekommst eine Antwort auf Deutsch.
 - Erstellt: 26.11.2026, Generator: studio/produkte/_generator/
 """)
 print('Probleme:',probleme)
-# Pins CSV
+# Pins CSV – Link direkt auf den Etsy-Artikel, falls schon live (studio/etsy/artikel.json)
+_reg=os.path.join(os.path.dirname(__file__),'..','..','etsy','artikel.json')
+ARTIKEL=json.load(open(_reg,encoding='utf-8'))['artikel'] if os.path.exists(_reg) else {}
+def ziel(slug):
+    basis=f'https://www.etsy.com/de/listing/{ARTIKEL[slug]}' if slug in ARTIKEL else 'https://www.etsy.com/shop/ResetLabDE'
+    return basis+'?utm_source=pinterest&utm_medium=pin&utm_campaign='+slug
 rows=[]
 for i,(slug,m) in enumerate(META.items()):
     t=f"{m['name']} zum Ausdrucken – {m['zeile']}"[:100]
     desc=f"{E[slug]['intro']} Deutsch, A4 + A6 für den Budget-Binder, als PDF-Download. #sparchallenge #geldsparen #budgetbinder"[:500]
-    rows.append([f'{i+1:02d}-{slug}.png',t,desc,'Spar-Challenges & Vorlagen','https://www.etsy.com/shop/ResetLabDE?utm_source=pinterest&utm_medium=pin&utm_campaign='+slug,f"Vorlage {m['name']} von RESET LAB als Ausdruck"])
+    rows.append([f'{i+1:02d}-{slug}.png',t,desc,'Spar-Challenges & Vorlagen',ziel(slug),f"Vorlage {m['name']} von RESET LAB als Ausdruck"])
 with open('pins/pins.csv','w',newline='',encoding='utf-8-sig') as f:
     w=csv.writer(f,delimiter=';'); w.writerow(['datei','titel','beschreibung','board','link','alt_text']); w.writerows(rows)
 with open('pins/pinterest-upload.csv','w',newline='',encoding='utf-8') as f:

@@ -101,6 +101,30 @@ Wird nicht deployt (lftp spiegelt nur `out/`). Pin-Bilder für den
 Pinterest-Massenupload liegen zusätzlich unter `public/img/pins/` und sind damit
 öffentlich abrufbar. Bezahlte Produktdateien gehören nie nach `public/`.
 
+**Pins per n8n:** Der veroeffentlicher schreibt freigegebene Pins mit Datum in
+`public/pins/warteschlange.json` (öffentlich, enthält nur Pin-Texte und
+Bild-Adressen). n8n-Workflow `n8n Workflows\RESET - Pins posten\` (one.com) holt
+die Datei täglich um 10:00, ordnet die Pinnwand per Name zu (legt fehlende an)
+und postet über die Pinterest-API v5 mit dem Credential „RESET – Pinterest“.
+Trial Access: `api_basis` = `https://api-sandbox.pinterest.com/v5`, nach Standard
+Access `https://api.pinterest.com/v5`. Kein Webhook, kein Secret im Projekt.
+**Etsy per n8n (lesen):** Workflow `n8n Workflows\RESET - Etsy lesen\`, Webhook
+`GET https://n8n.roadmapforyourfuture.de/webhook/reset/etsy?tage=30`, geschützt mit
+Header `X-Studio-Token` (Credential „RESET – Studio Token“). Liefert Shop-Kennzahlen,
+Bestellungen (ohne Namen/Adressen, nur Land) und aktive Artikel. Etsy-Aufrufe mit
+OAuth2 (Credential „RESET – Etsy“, PKCE) plus Header `x-api-key: Keystring:SharedSecret`
+aus dem Node „Einstellungen“ (n8n kann pro HTTP-Node nur ein Credential). Der
+auswerter holt die Daten mit dem Token aus `_private/studio.env` (gitignored, nie
+deployt).
+
+**Etsy per n8n (Entwürfe):** Workflow `n8n Workflows\RESET - Etsy Entwürfe\`, Webhook
+`POST …/webhook/reset/etsy-entwurf` (multipart, gleicher Token). Absender ist
+`studio/werkzeuge/etsy_entwurf.py <slug>` (liest `etsy.md`, `--probe` prüft nur).
+n8n prüft Titel/Tags/Preis, legt per `createDraftListing` einen Download-Entwurf an
+(who_made i_did, when_made 2020_2026, Menge 999, Kategorie = `taxonomy_id` des
+zuletzt aktiven Artikels) und lädt Bilder und PDFs hoch. Veröffentlicht wird nur
+von Heiko in Etsy.
+
 ## Kein Cookie-Banner
 
 - Keine Analyse-Werkzeuge. Reichweite kommt aus Pinterest Analytics,

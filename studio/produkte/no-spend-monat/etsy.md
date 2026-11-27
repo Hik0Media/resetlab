@@ -1,5 +1,7 @@
 # Etsy-Listing: No-Spend-Monat
 
+**Live:** https://www.etsy.com/de/listing/4626750021 (veröffentlicht 27.11.2026)
+
 **Titel** (106/140 Zeichen)
 ```
 No Spend Challenge Deutsch | No-Spend-Monat Tracker zum Ausdrucken | 31 Tage | A4 + A6 Budget Binder | PDF

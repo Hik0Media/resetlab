@@ -1,6 +1,6 @@
 # OFFEN — RESET LAB
 
-Stand: 24. November 2026
+Stand: 27. November 2026
 
 ---
 
@@ -13,10 +13,68 @@ Stand: 24. November 2026
       für digitale Downloads hinterlegen. Shop-Name vorher auf Verfügbarkeit prüfen.
 - [ ] **Autostart:** Verknüpfung zu `studio\start-tageslauf.cmd` in den Autostart-Ordner
       (Win+R → `shell:startup`).
-- [ ] **Exporte für den auswerter:** einmal pro Woche Etsy-Bestellungen (CSV) und
-      Pinterest Analytics (CSV) nach `studio/daten/` legen – bis n8n das übernimmt.
-- [ ] **Später:** Etsy-API-Zugang (developers.etsy.com) und Pinterest Standard Access
-      beantragen, dann veröffentlicht die Kette ohne Handarbeit.
+- [ ] **Exporte für den auswerter:** einmal pro Woche Pinterest Analytics (CSV) nach
+      `studio/daten/` legen – Etsy holt der auswerter seit 27.11. selbst.
+- [ ] **API-Zugänge Pinterest und Etsy** – Schritt für Schritt siehe Abschnitt
+      „### API-Zugänge (Pinterest, Etsy)“ direkt unten. Danach veröffentlicht die
+      Kette ohne Handarbeit.
+
+### API-Zugänge (Pinterest, Etsy)
+
+Grundregel: **App-ID, App-Secret, Keystring, Shared Secret und Tokens kommen nur
+in n8n unter Credentials.** Nicht ins Projekt, nicht in den Chat, nicht in
+GitHub, nicht in `config.php`. Claude baut die Workflows und braucht nur den
+**Namen** des Credentials.
+
+**Pinterest**
+
+- [x] 1. App beantragt (27.11.): developers.pinterest.com → Meine Apps → App verknüpfen,
+      Name „RESET LAB Studio“, persönlicher API-Zugang, Anwendungsfälle „Erstellung und
+      Planung von Pins“ + „Berichte“, Zielgruppe Content-Creators, liest Daten „Ja, meine“.
+- [ ] 2. Auf die Mail „Trial Access genehmigt“ warten (meist 1–3 Tage). Claude Bescheid geben.
+- [ ] 3. developers.pinterest.com → Meine Apps → RESET LAB Studio öffnen. Dort stehen
+      **App-ID** und **App-Secret** (Secret über „Anzeigen“).
+- [ ] 4. In derselben App unter **Redirect-URIs** die Rückruf-Adresse aus n8n eintragen
+      (steht in Schritt 5 im Credential-Fenster als „OAuth Redirect URL“, Form
+      `https://<deine-n8n-Adresse>/rest/oauth2-credential/callback`) → Speichern.
+- [ ] 5. n8n → links **Credentials** → **Add credential** → **OAuth2 API** →
+      Name **„RESET – Pinterest“**:
+      - Grant Type: Authorization Code
+      - Authorization URL: `https://www.pinterest.com/oauth/`
+      - Access Token URL: `https://api.pinterest.com/v5/oauth/token`
+      - Client ID: App-ID · Client Secret: App-Secret
+      - Scope: `boards:read,pins:read,pins:write,user_accounts:read`
+      - Authentication: Header
+      → **Connect my account** → mit resetlab.hub anmelden → „Zulassen“ → Speichern.
+- [ ] 6. Workflow importieren: n8n → oben rechts **⋯ → Import from File** →
+      `E:\KI Business Zentrale\n8n Workflows\RESET - Pins posten\RESET - Pins posten.json`.
+      In den drei Nodes „Pinnwände laden“, „Pinnwand anlegen“, „Pin anlegen“ jeweils
+      Credential **RESET – Pinterest** auswählen → Speichern. Noch **nicht** aktivieren.
+      Claude Bescheid geben → Claude legt einen Test-Pin in die Warteschlange und
+      schreibt das Drehbuch für das Demo-Video.
+- [ ] 7. Video nach Drehbuch aufnehmen (Bildschirm, ca. 1 Min.) und unter Meine Apps →
+      RESET LAB Studio → **Upgrade / Standard Access beantragen** hochladen.
+      Erst danach sind Pins öffentlich, bis dahin weiter CSV-Massenupload.
+- [ ] 8. Nach Standard Access: im Workflow Node **Einstellungen** → `api_basis` auf
+      `https://api.pinterest.com/v5` ändern → Workflow oben rechts **Active** einschalten.
+      Dann hier abhaken: **Pins per API aktiv** (ab dann keine CSV mehr nötig).
+
+**Etsy** (Seller App am 27.11. freigegeben – alles eingerichtet und getestet)
+
+- [x] 1.–5. Seller App „RESET LAB Studio“, Callback-URL, Credential **„RESET – Etsy“**
+      (OAuth2, PKCE, Authentication Body) – 27.11. Das Header-Credential „RESET – Etsy Key“
+      wird nicht gebraucht (n8n erlaubt pro HTTP-Node nur ein Credential) und darf gelöscht
+      werden; `Keystring:SharedSecret` steht stattdessen im Node „Einstellungen“ der Workflows.
+- [x] 6. Workflow **„RESET - Etsy lesen“** aktiv (Credential „RESET – Studio Token“, Token in
+      `_private/studio.env`). Der auswerter holt Etsy-Zahlen selbst, kein CSV-Export mehr.
+- [x] 7. Workflow **„RESET - Etsy Entwürfe“** aktiv. `python studio\werkzeuge\etsy_entwurf.py <slug>`
+      legt einen Entwurf an (`--probe` prüft nur). Titel ohne €-Zeichen.
+      27.11.: alle 5 Produkte live, IDs in `studio/etsy/artikel.json`, Pins auf Artikel-Links.
+- [ ] **Shared Secret erneuern:** Am 27.11. war der volle Wert `Keystring:SharedSecret` auf einem
+      Screenshot im Chat zu sehen. etsy.com/developers/your-apps → App → falls angeboten
+      Shared Secret neu erzeugen → neuen Wert in **beiden** Workflows im Node „Einstellungen“
+      eintragen (RESET - Etsy lesen, RESET - Etsy Entwürfe).
+- [x] **Python** installiert (27.11., winget).
 
 Alles, was ausschließlich du tun kannst. Gesammelt aus den Abschnitten
 unten – dort steht der Hintergrund. Reihenfolge = sinnvolle Abarbeitung.
@@ -90,7 +148,7 @@ unten – dort steht der Hintergrund. Reihenfolge = sinnvolle Abarbeitung.
       Finanzguru, Tagesgeld). Freigegebene Links an Claude geben → links.json.
 - [ ] Pinterest: Domain bestätigen (Pinterest → Einstellungen → Konto
       beanspruchen → Website; Meta-Tag oder HTML-Datei an Claude geben),
-      Boards umbauen, API-Zugang beantragen.
+      Boards umbauen. API-Zugang: siehe „### API-Zugänge (Pinterest, Etsy)“ oben.
 - [ ] Brevo: Mail-Serie `content/mails/dein-spar-jahr.md` als Automation anlegen.
 - [ ] GitHub: altes Repo `hsmedia-services/Resetlab` löschen
       (Settings → Danger Zone → Delete this repository).
@@ -176,7 +234,7 @@ oder entfernen.
       neu: 3-Konten-Modell, Fixkosten senken, Haushaltsbuch,
       Notgroschen (Boards laut CONTENT-STRATEGIE.md, Abschnitt 10)
 - [ ] Domain in Pinterest bestätigen
-- [ ] API-Zugang für n8n beantragen (Standard Access)
+- [ ] API-Zugang: siehe „### API-Zugänge (Pinterest, Etsy)“ unter „Nur Heiko“
 
 ---
 

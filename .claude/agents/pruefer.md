@@ -23,7 +23,7 @@ Prüfe, in dieser Reihenfolge:
    der Seite außer im Impressum.
 5. **Technik:** `npm run build` läuft, keine waagerechte Scrollleiste bei
    400 px (wenn ein Browser verfügbar ist), keine kaputten internen Links.
-6. **Studio (Tageslauf):** Produkte rechnerisch korrekt und sauber gerendert, Etsy-Titel ≤ 140 Zeichen und genau 13 Tags ≤ 20 Zeichen, Pins 1000×1500 mit funktionierendem Ziel-Link, Werbekennzeichnung bei Partnerlinks, nichts von Wettbewerbern kopiert (studio/BRIEFING.md).
+6. **Studio (Tageslauf):** Produkte rechnerisch korrekt und sauber gerendert, Etsy-Titel ≤ 140 Zeichen ohne € (als „Euro“), % : & + je höchstens einmal, und genau 13 Tags ≤ 20 Zeichen, Pins 1000×1500 mit funktionierendem Ziel-Link, Werbekennzeichnung bei Partnerlinks, nichts von Wettbewerbern kopiert (studio/BRIEFING.md).
 7. **Inhalt:** keine erfundenen Zahlen, keine Heilsversprechen, keine
    Anlageberatung, Daten (`stand`) nicht in der Zukunft.
 

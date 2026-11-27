@@ -21,7 +21,7 @@ Nicht machen: Instagram als eigener Kanal mit Gesicht, Coaching, Kurse, App-Stor
 - Sprache Deutsch, Beträge in Euro, Formate A4 und A6 (Binder), druckfreundlich.
 - Stil: DESIGN.md (Navy #1A2B5F, Terrakotta #D4896A, Creme #F2EDE8, nur Inter). Technische Basis: `freebie/gen_tracker.py`.
 - Jede Vorlage rechnerisch geprüft (Summen, Wochen, Daten). Keine Versprechen („garantiert sparen“), keine Anlageberatung.
-- Etsy-Titel max. 140 Zeichen, genau 13 Tags à max. 20 Zeichen, Beschreibung mit Inhalt, Format, Seitenzahl, Hinweis „digitaler Download, kein physisches Produkt“.
+- Etsy-Titel max. 140 Zeichen (kein €-Zeichen, % : & + je höchstens einmal), genau 13 Tags à max. 20 Zeichen, Beschreibung mit Inhalt, Format, Seitenzahl, Hinweis „digitaler Download, kein physisches Produkt“.
 - Keine Marken Dritter (z. B. „Cash Stuffing“ ist ok als Begriff, keine fremden Shopnamen).
 
 ## Pinterest-Regeln

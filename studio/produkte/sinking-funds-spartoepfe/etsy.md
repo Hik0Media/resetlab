@@ -1,5 +1,7 @@
 # Etsy-Listing: Sinking Funds – Spartöpfe
 
+**Live:** https://www.etsy.com/de/listing/4626752329 (veröffentlicht 27.11.2026)
+
 **Titel** (113/140 Zeichen)
 ```
 Sinking Funds Tracker Deutsch | Spartöpfe Vorlage zum Ausdrucken | A4 + A6 Budget Binder | Sparziele Planer | PDF

@@ -1,8 +1,10 @@
 # Etsy-Listing: 100-Umschläge-Challenge
 
-**Titel** (111/140 Zeichen)
+**Live:** https://www.etsy.com/de/listing/4626752125 (veröffentlicht 27.11.2026)
+
+**Titel** (120/140 Zeichen)
 ```
-100 Umschläge Challenge Deutsch | Spar Challenge Tracker zum Ausdrucken | A4 + A6 Budget Binder | 5.050 € | PDF
+100 Umschläge Challenge Deutsch | Spar Challenge Tracker zum Ausdrucken | A4 + A6 Budget Binder | 5050 Euro sparen | PDF
 ```
 
 **Preis:** 3,50 €

@@ -1,8 +1,10 @@
 # Etsy-Listing: 52-Wochen-Challenge 2027
 
-**Titel** (122/140 Zeichen)
+**Live:** https://www.etsy.com/de/listing/4626748333 (veröffentlicht 27.11.2026)
+
+**Titel** (124/140 Zeichen)
 ```
-52 Wochen Challenge 2027 Deutsch | Spar Challenge zum Ausdrucken | A4 + A6 Budget Binder | Sparplan 1.378 € | PDF Download
+52 Wochen Challenge 2027 Deutsch | Spar Challenge zum Ausdrucken | A4 + A6 Budget Binder | Sparplan 1378 Euro | PDF Download
 ```
 
 **Preis:** 3,90 €
