@@ -150,6 +150,7 @@ unten – dort steht der Hintergrund. Reihenfolge = sinnvolle Abarbeitung.
       beanspruchen → Website; Meta-Tag oder HTML-Datei an Claude geben),
       Boards umbauen. API-Zugang: siehe „### API-Zugänge (Pinterest, Etsy)“ oben.
 - [ ] Brevo: Mail-Serie `content/mails/dein-spar-jahr.md` als Automation anlegen.
+      (Stand 27.11.: Mail 3 hat ein PS mit Link auf das Etsy-Set – falls schon angelegt, dort ergänzen.)
 - [ ] GitHub: altes Repo `hsmedia-services/Resetlab` löschen
       (Settings → Danger Zone → Delete this repository).
 - [ ] `E:\Content SM\Resetlab\n8n workflows\notion_token.txt`: Token in Notion
@@ -159,6 +160,8 @@ unten – dort steht der Hintergrund. Reihenfolge = sinnvolle Abarbeitung.
 - [ ] Nach ein paar Wochen ohne Probleme: WordPress-Datenbank in Plesk löschen.
 
 ### Entschieden (Claude, 24.11.)
+
+- entschieden (27.11.): Freebie = 52 Wochen klassisch A4; Etsy-Set = 3 Varianten + A6 + Anleitung. Hinweis aufs Set auf /bestaetigt/ und in Mail 3 (BRIEF.md, Abgrenzung Gratis ↔ Etsy).
 
 - entschieden: Deploy läuft nur mit Repository-Variable `DEPLOY_AKTIV` = `ja` –
   so kann kein Push vor der Umschaltung versehentlich live gehen.

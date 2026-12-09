@@ -51,6 +51,16 @@ Seite `/bestaetigt/` (noindex), Aufbau wie `/danke/`:
   nächsten drei Wochen schicke ich dir ein paar kurze Mails, damit du dranbleibst,
   danach etwa eine im Monat – abmelden kannst du dich jederzeit mit einem Klick.“
 - Link „Wie die 52-Wochen-Challenge funktioniert →“ auf `/52-wochen-challenge/`.
+- Absatz mit Hinweis auf das Etsy-Set (Rückwärts, Doppelt, A6-Binder) mit Link auf den
+  Etsy-Artikel 4626748333 (eigener Shop, kein Affiliate-Link, `rel="noopener"`, kein Preis).
+
+**Abgrenzung Gratis ↔ Etsy (entschieden 27.11.):** Das Freebie ist nur die
+**klassische** Variante in **A4** (2 Seiten). Das Etsy-Set „52-Wochen-Challenge 2027“
+enthält zusätzlich Rückwärts und Doppelt, die A6-Binder-Version (7 Seiten) und eine
+Anleitung. Regel für alle künftigen Produkte: Ein Gratis-Download ist nie identisch mit
+einem Etsy-Produkt, sondern immer die kleinere Grundversion; das Etsy-Produkt bietet
+sichtbar mehr. Website und Mails dürfen auf das Set hinweisen, die Etsy-Beschreibung
+verweist nicht auf die Website (Etsy-Regeln).
 
 Footer: nur „© 2026 RESET LAB“ – kein Hinweis auf HS Media (strikte Trennung).
 `stand` im Frontmatter = Datum der letzten inhaltlichen Prüfung, nie in der Zukunft.

@@ -1,6 +1,8 @@
 import base64, os
 H=os.path.dirname(os.path.abspath(__file__))
-B=lambda p: base64.b64encode(open(os.path.join(H,p),'rb').read()).decode()
+PINS=os.path.normpath(os.path.join(H,'..','..','..','pins'))  # Fallback: fonts/ und img/ direkt aus pins/ (kein Kopieren nötig)
+def _pfad(p): return os.path.join(H,p) if os.path.exists(os.path.join(H,p)) else os.path.join(PINS,p)
+B=lambda p: base64.b64encode(open(_pfad(p),'rb').read()).decode()
 FONTS=''.join(f"@font-face{{font-family:Inter;font-weight:{w};src:url(data:font/woff2;base64,{B(f'fonts/inter-latin-{w}-normal.woff2')}) format('woff2')}}" for w in (400,600,700,800))
 ICON='data:image/png;base64,'+B('img/icon.png')
 NAVY='#1A2B5F'; TERRA='#D4896A'; TD='#B86E50'; CREME='#F2EDE8'; GRAU='#5B6585'; LINIE='#D9D1C7'

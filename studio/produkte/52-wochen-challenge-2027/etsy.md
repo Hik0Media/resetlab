@@ -18,7 +18,7 @@
 
 **Dateien zum Hochladen:** 52-wochen-challenge-2027-A4.pdf, 52-wochen-challenge-2027-A6.pdf
 
-**Bilder:** vorschau-1.png (Titelbild), vorschau-2.png
+**Bilder:** etsy-1.jpg (Titelbild), etsy-2.jpg, etsy-3.jpg, etsy-4.jpg, etsy-5.jpg, etsy-6.jpg, etsy-7.jpg
 
 **Beschreibung**
 ```

@@ -22,3 +22,8 @@ npm-debug.log*
 
 # Claude Code – lokale Einstellungen
 .claude/settings.local.json
+
+# Studio – Zwischenbilder der Produkt-Generatoren
+studio/produkte/_generator/seiten/
+studio/produkte/_generator/out/
+studio/produkte/_generator/__pycache__/

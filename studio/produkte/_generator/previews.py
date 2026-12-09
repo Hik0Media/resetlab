@@ -30,15 +30,17 @@ def pin(m,page):
 <img src='{page}' style='position:absolute;left:220px;top:560px;width:560px;transform:rotate(-3deg);box-shadow:0 40px 80px -20px rgba(0,0,0,.6)'>
 <div class='chip' style='position:absolute;left:84px;top:1120px;font-size:34px;transform:rotate(-3deg)'>{m['ergebnis']}</div>
 <div style='position:absolute;left:84px;right:84px;bottom:66px;display:flex;justify-content:space-between;font-size:26px;font-weight:600'><span class='b'>RESET LAB</span><span>Etsy · ResetLabDE</span></div></body>"""
-os.makedirs('pins',exist_ok=True)
-with sync_playwright() as p:
-    b=p.chromium.launch()
-    def shot(html,w,h,path):
-        pg=b.new_page(viewport={'width':w,'height':h}); pg.set_content(f"<style>{CSS}</style>"+html); pg.wait_for_timeout(300); pg.screenshot(path=path); pg.close()
-    for i,(slug,m) in enumerate(META.items()):
-        d=f'out/{slug}'; a4=B(f'{d}/check-A4-1.png'); a6=B(f'{d}/check-A6-1.png')
-        shot(v1(m,a4),2000,2000,f'{d}/vorschau-1.png')
-        shot(v2(m,B(f'{d}/check-A4-{m["seiten_a4"]}.png'),a6),2000,2000,f'{d}/vorschau-2.png')
-        shot(pin(m,a4),1000,1500,f'pins/{i+1:02d}-{slug}.png')
-    b.close()
-print('ok')
+if __name__=='__main__':
+    os.makedirs('pins',exist_ok=True)
+    with sync_playwright() as p:
+        b=p.chromium.launch()
+        def shot(html,w,h,path):
+            pg=b.new_page(viewport={'width':w,'height':h}); pg.set_content(f"<style>{CSS}</style>"+html); pg.wait_for_timeout(300); pg.screenshot(path=path); pg.close()
+        for i,(slug,m) in enumerate(META.items()):
+            if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..',slug,'gen.py')): continue  # eigenes gen.py erzeugt die Vorschauen
+            d=f'out/{slug}'; a4=B(f'{d}/check-A4-1.png'); a6=B(f'{d}/check-A6-1.png')
+            shot(v1(m,a4),2000,2000,f'{d}/vorschau-1.png')
+            shot(v2(m,B(f'{d}/check-A4-{m["seiten_a4"]}.png'),a6),2000,2000,f'{d}/vorschau-2.png')
+            shot(pin(m,a4),1000,1500,f'pins/{i+1:02d}-{slug}.png')
+        b.close()
+    print('ok')

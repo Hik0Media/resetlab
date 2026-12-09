@@ -18,6 +18,8 @@ Nicht machen: Instagram als eigener Kanal mit Gesicht, Coaching, Kurse, App-Stor
 
 ## Produktregeln (Etsy)
 
+- Gratis-Downloads der Website sind nie identisch mit einem Etsy-Produkt, sondern immer die kleinere Grundversion (Beispiel: Freebie = 52 Wochen klassisch A4; Etsy-Set = 3 Varianten + A6 + Anleitung). Neue Produkte, die einem Freebie ähneln, müssen sichtbar mehr bieten.
+
 - Sprache Deutsch, Beträge in Euro, Formate A4 und A6 (Binder), druckfreundlich.
 - Stil: DESIGN.md (Navy #1A2B5F, Terrakotta #D4896A, Creme #F2EDE8, nur Inter). Technische Basis: `freebie/gen_tracker.py`.
 - Jede Vorlage rechnerisch geprüft (Summen, Wochen, Daten). Keine Versprechen („garantiert sparen“), keine Anlageberatung.

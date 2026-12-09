@@ -1,3 +1,8 @@
+# Erstausgabe der Etsy-Texte vom 26.11.2026 (schreibt nur nach out/ und pins/).
+# Quelle der Wahrheit für Titel, Tags und Beschreibung ist <slug>/etsy.md (pflegt der texter),
+# nicht dieses Skript. Beispiel: no-spend-monat/etsy.md hat seit 08.12.2026 eine neue Fassung
+# (Januar 2027), die hier bewusst nicht nachgezogen ist. Produkte mit eigenem gen.py und ohne
+# Eintrag in E (z. B. haushaltsbuch-monat-2027) werden übersprungen.
 import json,csv,os
 from meta import META
 E={
@@ -24,6 +29,7 @@ E={
 }
 probleme=[]
 for slug,m in META.items():
+    if slug not in E: continue
     e=E[slug]
     if len(e['titel'])>140: probleme.append((slug,'titel',len(e['titel'])))
     if len(e['tags'])!=13: probleme.append((slug,'tags',len(e['tags'])))
@@ -94,6 +100,7 @@ def ziel(slug):
     return basis+'?utm_source=pinterest&utm_medium=pin&utm_campaign='+slug
 rows=[]
 for i,(slug,m) in enumerate(META.items()):
+    if slug not in E: continue
     t=f"{m['name']} zum Ausdrucken – {m['zeile']}"[:100]
     desc=f"{E[slug]['intro']} Deutsch, A4 + A6 für den Budget-Binder, als PDF-Download. #sparchallenge #geldsparen #budgetbinder"[:500]
     rows.append([f'{i+1:02d}-{slug}.png',t,desc,'Spar-Challenges & Vorlagen',ziel(slug),f"Vorlage {m['name']} von RESET LAB als Ausdruck"])

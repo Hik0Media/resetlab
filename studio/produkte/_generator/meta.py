@@ -9,4 +9,6 @@ META={
   inhalt=['6 Spartöpfe mit Ziel, Betrag, Datum, Rate','20 Kästchen pro Topf zum Abhaken','10 Ideen für typische Spartöpfe','Rechenbeispiel für die Monatsrate']),
 'no-spend-monat':dict(name='No-Spend-Monat',kurz='No-Spend',zeile='31 Tage ohne Extra-Ausgaben',seiten_a4=2,seiten_a6=3,preis='2,90 €',ergebnis='31 Tage',
   inhalt=['31 Tage zum Ankreuzen, für jeden Monat','Pro Tag notieren, was du nicht ausgegeben hast','Eigene Regeln: erlaubt und Pause','Summe am Monatsende']),
+'haushaltsbuch-monat-2027':dict(name='Haushaltsbuch 2027',kurz='Haushaltsbuch',zeile='12 Monate: Einnahmen, Ausgaben, Sparen, Saldo',seiten_a4=14,seiten_a6=27,preis='3,90 €',ergebnis='12 Monate',
+  inhalt=['12 Monatsseiten Januar bis Dezember 2027','Einnahmen, Fixkosten, variable Ausgaben, Sparen','Plan und Ist nebeneinander, Saldo pro Monat','Monatskalender mit richtigen Wochentagen','Jahresübersicht mit Summe und Durchschnitt','Anleitung mit Rechenbeispiel']),
 }
