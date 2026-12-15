@@ -19,20 +19,20 @@ Lage: 6 Etsy-Vorlagen live. Das Haushaltsbuch 2027 (4635954532) steht in `studio
 | Aufgabe | Agent | Ziel-Link / Pfad | Fällig | Status |
 |---|---|---|---|---|
 | **Produkte (max. 2 neu)** | | | | |
-| 2-€-Kleingeld-Challenge als Bonusseite im Set „365-Tage-Kleingeld“ (Update, kein neues Produkt; aus KW 50) | produktbauer | https://www.etsy.com/de/listing/4626761364 · `studio/produkte/365-tage-kleingeld/` | Di 15.12. | erledigt, zur Freigabe |
+| 2-€-Kleingeld-Challenge als Bonusseite im Set „365-Tage-Kleingeld“ (Update, kein neues Produkt; aus KW 50) | produktbauer | https://www.etsy.com/de/listing/4626761364 · `studio/produkte/365-tage-kleingeld/` | Di 15.12. | erledigt, veröffentlicht 15.12. |
 | Vertrags- und Fixkosten-Check 2027 (A4 + A6, Vertragsliste, Prüfkalender 2027, Seite „Preiserhöhungsbrief prüfen“ ohne Rechtsberatung, Anleitung) | produktbauer | Etsy (neues Listing) · `studio/produkte/fixkosten-check-2027/` | Fr 18.12. | geplant |
 | Bundle „Spar-Start 2027“ | redaktion | – | KW 2/2027 | verschoben (s. oben) |
 | Notgroschen-Tracker | produktbauer | Etsy | KW 2/2027 | verschoben |
 | Essensplan + Einkaufsbudget | produktbauer | Etsy | KW 1/2027 | Idee |
 | **Etsy-Texte** | | | | |
-| 365-Tage-Kleingeld: Beschreibung um die Bonusseite ergänzen, Seitenzahl anpassen, alte Fassung als „bisher“ stehen lassen | texter | `studio/produkte/365-tage-kleingeld/etsy.md` | Di 15.12. | erledigt, zur Freigabe |
+| 365-Tage-Kleingeld: Beschreibung um die Bonusseite ergänzen, Seitenzahl anpassen, alte Fassung als „bisher“ stehen lassen | texter | `studio/produkte/365-tage-kleingeld/etsy.md` | Di 15.12. | erledigt, veröffentlicht 15.12. |
 | etsy.md Fixkosten-Check 2027 (Titel ≤ 140, 13 Tags ≤ 20, Beschreibung, Preisvorschlag) | texter | `studio/produkte/fixkosten-check-2027/etsy.md` | Fr 18.12. | geplant (braucht Produkt) |
-| **Pins Paket 1 (5: 3× Etsy, 2× Website)** | | `studio/pins/2026-12-15/` | Di 15.12. | erledigt, zur Freigabe |
-| Pin 1 Etsy: Haushaltsbuch 2027, „Jeder Monat 2027 auf einer Seite“ (alter Pin 4 aus KW 50) | pinbauer | https://www.etsy.com/de/listing/4635954532 | Di 15.12. | erledigt, zur Freigabe |
-| Pin 2 Etsy: No-Spend-Januar 2027 | pinbauer | https://www.etsy.com/de/listing/4626750021 | Di 15.12. | erledigt, zur Freigabe |
-| Pin 3 Etsy: Spartopf „Urlaub 2027“ ab Januar (Sinking Funds, Reise ohne Partnerlink) | pinbauer | https://www.etsy.com/de/listing/4626752329 | Di 15.12. | erledigt, zur Freigabe |
-| Pin 4 Website: Gratis-52-Wochen-Tracker 2027 (alter Pin 5) | pinbauer | https://roadmapforyourfuture.de/52-wochen-challenge/ | Di 15.12. | erledigt, zur Freigabe |
-| Pin 5 Website: Spar-Challenges im Überblick (alter Pin 7) | pinbauer | https://roadmapforyourfuture.de/spar-challenges/ | Di 15.12. | erledigt, zur Freigabe |
+| **Pins Paket 1 (5: 3× Etsy, 2× Website)** | | `studio/pins/2026-12-15/` | Di 15.12. | erledigt, Bilder deployt, von Heiko hochgeladen 15.12. |
+| Pin 1 Etsy: Haushaltsbuch 2027, „Jeder Monat 2027 auf einer Seite“ (alter Pin 4 aus KW 50) | pinbauer | https://www.etsy.com/de/listing/4635954532 | Di 15.12. | erledigt, veröffentlicht 15.12. |
+| Pin 2 Etsy: No-Spend-Januar 2027 | pinbauer | https://www.etsy.com/de/listing/4626750021 | Di 15.12. | erledigt, veröffentlicht 15.12. |
+| Pin 3 Etsy: Spartopf „Urlaub 2027“ ab Januar (Sinking Funds, Reise ohne Partnerlink) | pinbauer | https://www.etsy.com/de/listing/4626752329 | Di 15.12. | erledigt, veröffentlicht 15.12. |
+| Pin 4 Website: Gratis-52-Wochen-Tracker 2027 (alter Pin 5) | pinbauer | https://roadmapforyourfuture.de/52-wochen-challenge/ | Di 15.12. | erledigt, veröffentlicht 15.12. |
+| Pin 5 Website: Spar-Challenges im Überblick (alter Pin 7) | pinbauer | https://roadmapforyourfuture.de/spar-challenges/ | Di 15.12. | erledigt, veröffentlicht 15.12. |
 | **Pins Paket 2 (5: 3× Etsy, 2× Website)** | | `studio/pins/2026-12-17/` | Do 17.12. | geplant |
 | Pin 6 Etsy: 52-Wochen-Challenge 2027, neues Layout (Checkliste statt Kalenderblatt) | pinbauer | https://www.etsy.com/de/listing/4626748333 | Do 17.12. | geplant |
 | Pin 7 Etsy: Haushaltsbuch 2027, „Kassensturz im Januar“ | pinbauer | https://www.etsy.com/de/listing/4635954532 | Do 17.12. | geplant |
@@ -55,11 +55,12 @@ Lage: 6 Etsy-Vorlagen live. Das Haushaltsbuch 2027 (4635954532) steht in `studio
 **Hinweis Pin-Upload (wie KW 50):** Die `pinterest-upload.csv` erst nutzen, wenn die Bilder unter `public/img/pins/` deployt sind und die URLs 200 liefern. Push auf `main` geht sofort live und passiert deshalb nur nach Haken in der Freigabe. Alle Pins mit UTM-Parametern wie am 08.12. (`utm_content=<datum>-pin-<n>`). Board: „Spar-Challenges & Vorlagen“.
 
 ## Nur Heiko
-- [ ] **Haushaltsbuch bestätigen:** Ist https://www.etsy.com/de/listing/4635954532 öffentlich (nicht nur als Entwurf)? Prüfen kannst du es im Shop-Manager → Angebote → Filter „Aktiv“. Wir behandeln es als live, Pin 1 und Pin 7 zeigen darauf. Ist es noch ein Entwurf, dann bitte vor dem Pin-Upload veröffentlichen.
-- [ ] **No-Spend-Listing anpassen**, falls noch nicht geschehen (aus KW 50): Shop-Manager → Angebote → No-Spend-Monat → Bearbeiten → Titel und Tags aus `studio/produkte/no-spend-monat/etsy.md` übernehmen → Speichern. Pin 2 und Pin 8 bewerben „Januar 2027“.
-- [ ] **365-Tage-Listing aktualisieren**, sobald die Bonusseite freigegeben ist: Shop-Manager → Angebote → 365-Tage-Kleingeld → Digitale Dateien ersetzen (A4 + A6) → Beschreibung aus `etsy.md` übernehmen. Erst danach erwähnt Pin 11 die 2-€-Bonusseite.
-- [ ] **Pins hochladen:** Paket 2026-12-08 (falls noch offen) und die Pakete 15./17./19.12. per CSV-Massenupload, jeweils erst wenn die Bild-URLs laden.
-- [ ] **Zahlen liefern:** Etsy-Statistik (Shop-Manager → Statistiken) und Pinterest-Analytics nach `studio/daten/`. Davon hängen das Bundle (KW 2) und der Messpunkt 15.03.2027 ab.
+- [x] **Haushaltsbuch bestätigen** (Heiko 15.12.: live): Ist https://www.etsy.com/de/listing/4635954532 öffentlich (nicht nur als Entwurf)? Prüfen kannst du es im Shop-Manager → Angebote → Filter „Aktiv“. Wir behandeln es als live, Pin 1 und Pin 7 zeigen darauf. Ist es noch ein Entwurf, dann bitte vor dem Pin-Upload veröffentlichen.
+- [x] **No-Spend-Listing anpassen** (Heiko 15.12.: erledigt), falls noch nicht geschehen (aus KW 50): Shop-Manager → Angebote → No-Spend-Monat → Bearbeiten → Titel und Tags aus `studio/produkte/no-spend-monat/etsy.md` übernehmen → Speichern. Pin 2 und Pin 8 bewerben „Januar 2027“.
+- [x] **365-Tage-Listing aktualisieren** (Heiko 15.12.: Dateien, Bilder, Beschreibung ersetzt – Pin 11 darf die 2-€-Bonusseite erwähnen), sobald die Bonusseite freigegeben ist: Shop-Manager → Angebote → 365-Tage-Kleingeld → Digitale Dateien ersetzen (A4 + A6) → Beschreibung aus `etsy.md` übernehmen. Erst danach erwähnt Pin 11 die 2-€-Bonusseite.
+- [ ] **Pins hochladen** (08.12. und 15.12. laut Heiko erledigt, offen: 17./19.12.): Paket 2026-12-08 (falls noch offen) und die Pakete 15./17./19.12. per CSV-Massenupload, jeweils erst wenn die Bild-URLs laden.
+- [ ] **Publish date: Format nennen** (Freigabe 15.12. abgehakt, aber kein Ergebnis eingetragen): Pinterest → Erstellen → Massenupload → Vorlage herunterladen → Spaltenname und Beispielwert für „Publish date“ in die Freigabeliste schreiben. Bis dahin bleibt die Spalte leer, der pinbauer verteilt nicht auf 2 Tage.
+- [x] **Zahlen liefern** (Heiko 15.12.: EtsyListingsDownload.csv und Pinterest Analytics 15.11.–15.12. in `studio/daten/`): Etsy-Statistik (Shop-Manager → Statistiken) und Pinterest-Analytics nach `studio/daten/`. Davon hängen das Bundle (KW 2) und der Messpunkt 15.03.2027 ab.
 - [ ] **CHECK24 Reise (Partner-ID 1167947):** Bei Gelegenheit im Partnerbereich nachsehen, welche Reise-Sparten und Sätze aktuell gelten und ob Pinterest erlaubt ist (Recherche 15.12., Programmprofil veraltet). Mit einer Bewerbung bei bahn.de oder BahnCard über Awin warten, bis eine Reise-Themenseite live ist.
 
 ## Heute
