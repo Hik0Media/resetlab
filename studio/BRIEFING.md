@@ -1,6 +1,6 @@
 # RESET LAB Studio – Briefing für alle Agenten
 
-Stand: 26.11.2026. Grundlage: Marktcheck-Dokument „RESET LAB – Marktcheck & Neuausrichtung“.
+Stand: 14.12.2026 (Nische erweitert). Grundlage: Marktcheck-Dokument „RESET LAB – Marktcheck & Neuausrichtung“.
 Dieses Briefing gilt zusätzlich zu CLAUDE.md, BRIEF.md und DESIGN.md. Bei Widerspruch: Heiko > CLAUDE.md > dieses Briefing.
 
 ## Geschäftsmodell: ein Motor, drei Kassen
@@ -9,6 +9,10 @@ Dieses Briefing gilt zusätzlich zu CLAUDE.md, BRIEF.md und DESIGN.md. Bei Wider
 - **Kasse 1 – Etsy-Shop „ResetLabDE“** (https://www.etsy.com/shop/ResetLabDE, umbenannter Alt-Shop von 2021, Shop-Texte und -Bilder in `studio/etsy/`): digitale Spar-Vorlagen (PDF), ab Januar Budget-Tabellen (Google Sheets/Excel), ab Februar Browser-App „Umschlagmethode digital“ (Einmalkauf).
 - **Kasse 2 – Website:** Gratis-52-Wochen-Tracker → Brevo-Mail-Serie → Partnerlinks (CHECK24, Awin, Amazon, Digistore nur passende Produkte) und Hinweis auf den Etsy-Shop.
 - **Kasse 3 – KDP (ab Frühjahr):** die drei bestverkauften Etsy-Sets als Taschenbuch.
+
+**Nische ab 14.12.2026: „Sparen im Alltag“** (Entscheidung mit Heiko). Kern bleiben Spar-Vorlagen (Etsy). Dazu Alltags-Spartipps, die zu Lena passen: Reisen und Bahn günstig, Energie und Verträge, Lebensmittel und Haushalt, Feste ohne Schulden. Regel: Jeder Pin hat ein Ziel – Etsy-Produkt, Themenseite mit Partnerlink oder Gratis-Tracker. Kein Klickfutter ohne Ziel (keine Rätsel, Witze, Horoskope). Kein zweites Pinterest-Konto, bis resetlab.hub läuft.
+**Reise-Säule:** erst Partnerprogramme prüfen (trendscout): welche Reise-/Bahn-Programme nehmen neue Publisher an, Provision, Cookie-Laufzeit, Pinterest erlaubt? Ergebnis nach `studio/recherche/`, keine Zahlen erfinden. Bis Zusagen da sind, Reise-Pins nur auf Themenseiten ohne Partnerlink.
+**Taktung:** Ziel 3–5 neue Pins pro Tag (verschiedene Layouts, gleiche Ziele mehrfach bespielen). Messpunkt 15.03.2027 (Impressionen/Monat, Klicks zu Etsy/Website, Verkäufe) – danach Entscheidung nach Zahlen.
 
 Nicht machen: Instagram als eigener Kanal mit Gesicht, Coaching, Kurse, App-Store-Apps, physische Ware mit Lager, Hochpreis-„Geld verdienen“-Produkte.
 

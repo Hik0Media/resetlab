@@ -54,7 +54,7 @@ def p100(fmt):
         'Beschrifte 100 Umschläge mit 1 bis 100 (oder nutze nur dieses Blatt und eine Spardose).',
         'Zieh einen Umschlag – oder wähle ein Feld –, leg den Betrag in Euro hinein und streich das Feld durch.',
         'Rechne ehrlich mit deinem Budget: Die großen Beträge sind viel Geld. Zwei oder drei Felder pro Woche sind ein gutes Tempo.',
-        'Bargeld zu Hause ist nicht versichert und nicht verzinst – größere Summen besser zwischendurch aufs Sparkonto einzahlen.'],f'Alle 100 Felder ergeben {eur(t*100)}.'))
+        'Bargeld zu Hause bringt keine Zinsen – größere Beträge zwischendurch aufs Sparkonto bringen.'],f'Alle 100 Felder ergeben {eur(t*100)}.'))
     return pages
 def p365(fmt):
     t=sum(range(1,366)); CHECKS['365 Tage (Cent)']=t
@@ -70,7 +70,35 @@ def p365(fmt):
         'Wähl jeden Tag ein Feld und leg die Zahl in Cent hinein: Feld 120 = 1,20 €.',
         'Kleine Feld-Zahlen für knappe Tage, große für gute Tage – du entscheidest.',
         'Am Ende des Jahres zählst du nach und bringst das Geld aufs Sparkonto.'],f'Alle 365 Felder ergeben {eur(t)}.'))
+    pages.append(bonus2(fmt))
     return pages
+# Bonusseite 2-€-Kleingeld-Challenge (ab 15.12.2026): 10 x 10 Münzen, laufende Summe am Zeilenende
+B2_SP,B2_ZE=10,10; B2_BEISPIEL=5000  # Beispiel-Ziel in Cent (50 €)
+def bonus2_check():
+    zeilen=[200*B2_SP*(z+1) for z in range(B2_ZE)]  # Cent, laufende Summe je Zeile
+    assert zeilen[-1]==sum(200 for _ in range(B2_SP*B2_ZE))==20000
+    assert all(b-a==200*B2_SP for a,b in zip([0]+zeilen,zeilen))
+    assert B2_BEISPIEL//200==25 and B2_BEISPIEL%200==0
+    CHECKS['Bonus 2 € Münzen']=B2_SP*B2_ZE; CHECKS['Bonus 2 € Zeilensummen']=[eur(c) for c in zeilen]
+    CHECKS['Bonus 2 € Raster voll']=eur(zeilen[-1]); CHECKS['Bonus Beispiel']=f'{eur(B2_BEISPIEL)} ÷ 2 € = {B2_BEISPIEL//200} Münzen'
+    return zeilen
+def bonus2(fmt):
+    a4=fmt=='A4'; s=1.0 if a4 else .5; zeilen=bonus2_check()
+    kreis=f"<div style='aspect-ratio:1;border:{1.2*s+.3}px solid {NAVY};border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:{7 if a4 else 5.5}pt;font-weight:600;color:#9AA0B8'>2 €</div>"
+    sumc=lambda c: f"<div style='display:flex;align-items:center;justify-content:flex-end;font-size:{8.5 if a4 else 5.6}pt;font-weight:700;color:{GRAU};font-variant-numeric:tabular-nums;white-space:nowrap'>{eur(c)}</div>"
+    g=f"<div style='display:grid;grid-template-columns:repeat({B2_SP},1fr) {13 if a4 else 9}mm;gap:{2.2 if a4 else 1.1}mm {2.2 if a4 else 1.1}mm;width:{'150mm' if a4 else '74mm'};margin:0 auto'>"+''.join(kreis*B2_SP+sumc(c) for c in zeilen)+"</div>"
+    lbl=f"font-size:{8*s+2}pt;font-weight:700;white-space:nowrap"
+    ziel=(f"<div style='display:grid;grid-template-columns:auto 1fr auto 1fr;gap:{2*s+.5}mm {3*s+.5}mm;align-items:end;margin:0 0 {5*s+1 if a4 else 2.5}mm'>"
+          f"<span style='{lbl}'>Mein Ziel:</span><div class='line' style='height:{6*s+1.5}mm'></div><span style='{lbl}'>Betrag:</span><div style='display:flex;align-items:end;gap:1mm'><div class='line' style='height:{6*s+1.5}mm;flex:1'></div><span style='{lbl}'>€</span></div>"
+          f"<span style='{lbl}'>Münzen:</span><div class='line' style='height:{6*s+1.5}mm'></div><span style='{lbl}'>Bis:</span><div class='line' style='height:{6*s+1.5}mm'></div></div>")
+    sub=('Jede 2-€-Münze, die in deinem Portemonnaie landet, kommt ins Glas. Für jede Münze kreuzt du einen Kreis an. Wie viele es werden, bestimmst du selbst.' if a4
+         else 'Jede 2-€-Münze aus dem Portemonnaie kommt ins Glas. Pro Münze einen Kreis ankreuzen.')
+    tipp=(f"<p class='small' style='margin:{4*s+1}mm 0 0;line-height:1.4'>So rechnest du: Betrag ÷ 2 = Münzen. Beispiel: {eur(B2_BEISPIEL)} ÷ 2 = {B2_BEISPIEL//200} Münzen. "
+          "Raster voll? Einfach neu ausdrucken. Bargeld zu Hause bringt keine Zinsen – größere Beträge zwischendurch aufs Sparkonto bringen.</p>" if a4
+          else f"<p class='small' style='margin:{4*s+1}mm 0 0;line-height:1.35'>Betrag ÷ 2 = Münzen. Beispiel: {eur(B2_BEISPIEL)} ÷ 2 = {B2_BEISPIEL//200}. Raster voll? Neu ausdrucken.</p>")
+    z=f"<div class='ziel' style='margin-top:{4*s+1}mm'><small>Raster voll: {B2_SP*B2_ZE} Münzen à 2 € =</small><b>{eur(zeilen[-1])}</b></div>"
+    h=f"<h1>2-€-<span>Challenge</span></h1>" if a4 else f"<h1 style='font-size:15pt'>2-€-<span>Challenge</span></h1>"
+    return f"<div class='page'>{top('BONUS · 2-€-KLEINGELD-CHALLENGE' if a4 else 'BONUS · 2 €')}{h}<p class='sub'>{sub}</p>{ziel}{g}{z}{tipp}{foot()}</div>"
 IDEEN=['Kfz-Versicherung & Steuer','Geschenke & Weihnachten','Urlaub','Technik & Handy','Kleidung','Arzt, Brille, Zahnarzt','Haustier & Tierarzt','Reparaturen & Haushalt','Jahresabos & Mitgliedschaften','Notgroschen']
 def fund_card(fs):
     boxes=''.join("<div class='cell' style='height:5.5mm'></div>" for _ in range(20))

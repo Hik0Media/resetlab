@@ -21,7 +21,10 @@ EXTRA = {
     '365-tage-kleingeld': dict(
         hook='667,95 €', hook_zeile='aus Kleingeld – jeden Tag ein paar Cent',
         karten=[('Knapper Tag', 'kleine Zahl wählen', '0,01 €'), ('Guter Tag', 'große Zahl wählen', '3,65 €'), ('Nach 365 Feldern', 'alles zusammen', '667,95 €')],
-        varianten_titel='Du entscheidest jeden Tag'),
+        varianten_titel='Du entscheidest jeden Tag',
+        # ab 15.12.2026: Detailbild zeigt die Bonusseite 2-€-Challenge (A4 Seite 3, 100 Münzen = 200 €, per Code geprüft)
+        gross='gross-3.png', detail_titel="Bonus: <span style='color:#D4896A'>2-€-Challenge.</span>",
+        detail_stil='width:1400px;position:absolute;left:180px;top:-180px'),
     'sinking-funds-spartoepfe': dict(
         hook='6 Töpfe', hook_zeile='für Kosten, die sicher kommen – ohne Überraschung',
         karten=[('Ziel', 'z. B. Urlaub, Auto, Geschenke', ''), ('Rate', 'Betrag ÷ Monate bis zum Termin', ''), ('Abhaken', '20 Kästchen pro Topf', '')],
@@ -142,7 +145,7 @@ if __name__ == '__main__':
             nr = lambda f: int(f.rsplit('-', 1)[1].split('.')[0])
             s = dict(a4=[B(f) for f in sorted(glob.glob(f'{d}/A4-*.png'), key=nr)],
                      a6=[B(f) for f in sorted(glob.glob(f'{d}/A6-*.png'), key=nr)],
-                     a4_gross=B(f'{d}/gross-1.png'))
+                     a4_gross=B(f"{d}/{EXTRA[slug].get('gross', 'gross-1.png')}"))
             os.makedirs(f'out/{slug}', exist_ok=True)
             for i, f in enumerate(BILDER, 1):
                 pg = br.new_page(viewport={'width': 2000, 'height': 2000})
