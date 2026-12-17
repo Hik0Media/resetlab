@@ -23,9 +23,8 @@ Stand: 27. November 2026
       Beschreibung prüfen (ü, ö), Kategorie, 7 Bilder, 2 PDFs, Preis 3,90 € → **Veröffentlichen**
       (Einstellgebühr). Dann Bescheid geben → Claude verschiebt die ID in `studio/etsy/artikel.json`
       nach „artikel“, setzt den Etsy-Link auf `/strom-gas-preiserhoehung/` und baut die Pins.
-- [ ] **Deploy 17.12. prüfen** (Push cc32a49 um 08:56, bis 09:14 noch 404): GitHub → Hik0Media/resetlab →
-      Actions → „Deploy to netcup“ → letzter Lauf grün? Falls rot: Fehler ansehen → „Re-run jobs“.
-      Danach muss https://roadmapforyourfuture.de/strom-gas-preiserhoehung/ laden (3 Vergleichslinks mit Sternchen).
+- [ ] **Optional: Actions-Lauf zu cc32a49 ansehen** (GitHub → Hik0Media/resetlab → Actions → „Deploy to netcup“).
+      Die Seite war erst nach dem zweiten Push (6d6f13c) live – war der erste Lauf rot, steht dort der Grund.
 - [ ] **Zurückgehaltene Änderungen entscheiden:** Etsy-Hinweis auf `/bestaetigt/`
       (`src/app/bestaetigt/page.tsx`) und PS in Mail 3 (`content/mails/dein-spar-jahr.md`) liegen
       seit 27.11. unkommittet im Arbeitsverzeichnis, ohne Freigabe – dreimal (08., 15., 17.12.) nicht
