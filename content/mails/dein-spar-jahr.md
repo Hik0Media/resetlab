@@ -87,6 +87,8 @@ Woche 1 – check. Noch 51.
 
 Dein RESET LAB
 
+PS: Dir graut jetzt schon vor den 52 € im Dezember? Dann dreh die Challenge um und fang mit 52 € an – die großen Beträge liegen dann im Januar statt in der teuersten Zeit des Jahres. Diese Variante, die doppelte Version und alles im A6-Format für den Budget-Binder gibt es als Set in meinem Etsy-Shop: https://www.etsy.com/de/listing/4626748333
+
 ---
 
 ## Mail 4 – Tag 8

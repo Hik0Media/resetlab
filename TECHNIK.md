@@ -93,6 +93,8 @@ Relay) nur eine Änderung im Workflow, nicht auf der Seite.
 
 Neu prüfen, wenn die Liste Brevos kostenlosen Rahmen sprengt.
 
+**Deploy-Auslöser (17.12.2026):** Push auf main startet den Deploy nur, wenn sich etwas außerhalb von `studio/`, `.claude/`, `entwurf/`, `pins/` und Markdown-Dateien im Hauptordner geändert hat (`paths-ignore`). Hintergrund: Lauf #15 brach nach mehreren Deploys am selben Tag mit `mirror: Fatal error: max-retries exceeded` ab (FTP-Verbindung zu netcup). `content/*.md` liegt in einem Unterordner und löst weiterhin aus. Manuell: Actions → Deploy to netcup → Run workflow.
+
 ## Studio (`studio/`)
 
 Arbeitsordner der Agentenkette: `recherche/`, `plan/`, `produkte/<slug>/`,

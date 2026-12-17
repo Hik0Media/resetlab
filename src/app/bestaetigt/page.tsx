@@ -30,6 +30,15 @@ export default function Bestaetigt() {
         <p>
           <Link href="/52-wochen-challenge/">Wie die 52-Wochen-Challenge funktioniert →</Link>
         </p>
+        <p>
+          Lieber mit den großen Beträgen im Januar starten oder doppelt sparen? Die Variante
+          „rückwärts“, die doppelte Version und alles im A6-Format für den Budget-Binder gibt es
+          als Set in unserem{" "}
+          <a href="https://www.etsy.com/de/listing/4626748333" target="_blank" rel="noopener">
+            RESET LAB Shop auf Etsy
+          </a>
+          .
+        </p>
       </div>
     </section>
   );

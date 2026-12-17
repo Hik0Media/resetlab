@@ -8,6 +8,14 @@ name: Deploy to netcup
 on:
   push:
     branches: [main]
+    # Reine Studio-/Doku-Commits ändern die Website nicht – kein Deploy,
+    # spart FTP-Verbindungen (netcup bricht bei vielen Logins kurz hintereinander ab).
+    paths-ignore:
+      - 'studio/**'
+      - '.claude/**'
+      - 'entwurf/**'
+      - 'pins/**'
+      - '*.md'
   workflow_dispatch:
 
 # Nie zwei Deployments gleichzeitig auf denselben Webspace.
