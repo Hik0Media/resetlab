@@ -1,6 +1,6 @@
 # Etsy-Listing: Haushaltsbuch 2027 – Monatsplaner
 
-**Live:** noch nicht eingestellt (Entwurf 08.12.2026, zur Freigabe). Nach dem Upload hier den Listing-Link eintragen, damit Pin 4 entstehen kann.
+**Live:** https://www.etsy.com/de/listing/4635954532 (von Heiko am 15.12.2026 als live bestätigt). Abgleich mit `studio/daten/EtsyListingsDownload.csv` (16.12.): Titel, Tags, Beschreibung und Preis 3,90 € live identisch mit dieser Datei.
 
 **Titel** (128/140 Zeichen, „+“ einmal, kein % : &, kein €-Zeichen)
 ```

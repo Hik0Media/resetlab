@@ -10,6 +10,7 @@ const REIHENFOLGE = [
   "spar-challenges",
   "umschlagmethode",
   "fixkosten-senken",
+  "strom-gas-preiserhoehung",
   "3-konten-modell",
   "notgroschen",
   "haushaltsbuch-vorlage",

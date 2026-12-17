@@ -77,6 +77,7 @@ Die alte Daily-Reset-Checkliste ist **kein** Freebie für den Start. Es gibt
 | `/spar-challenges/` | Themenseite 2 | `content/themen/spar-challenges.md` | ✅ |
 | `/umschlagmethode/` | Themenseite 3 | folgt | später |
 | `/fixkosten-senken/` | Themenseite 4 | folgt | später |
+| `/strom-gas-preiserhoehung/` | Themenseite (Säule Energie und Verträge, Freigabe 16.12.) | `content/themen/strom-gas-preiserhoehung.md` | ✅ 17.12. |
 | `/3-konten-modell/` | Themenseite 5 | folgt | später |
 | `/notgroschen/` | Themenseite 6 | folgt | später |
 | `/haushaltsbuch-vorlage/` | Themenseite 7 | folgt | später |

@@ -76,6 +76,7 @@ Reihenfolge = Bau-Reihenfolge.
 | 2 | `/spar-challenges/` | geld challenge, spar challenge ideen, 30 tage challenge | Freebie; Umschläge/Sparbuch (Amazon) | Amazon %-Satz je Kategorie |
 | 3 | `/umschlagmethode/` | cash stuffing, umschlagmethode, budget binder | Binder/Umschläge (Amazon); Budget-App als digitale Alternative | Finanzguru 12 €/Registrierung (Awin) |
 | 4 | `/fixkosten-senken/` | strom wechseln, fixkosten senken, verträge kündigen | Strom-, Gas-, DSL-Vergleich | CHECK24: Strom/Gas 16,50 €, DSL 55 € (Awin) |
+| 4a | `/strom-gas-preiserhoehung/` (live 17.12.2026) | preiserhöhung strom, gas preiserhöhung kündigen, sonderkündigungsrecht strom | Strom-, Gas-, Ökostrom-Vergleich (CHECK24 direkt); Freebie; später Etsy Fixkosten-Check | CHECK24 direkt laut `links.json` (`provision`) |
 | 5 | `/3-konten-modell/` | 3 konten modell, konten aufteilen | Girokonto mit Unterkonten | C24 (CHECK24, aktiv); DKB Girokonto (Awin) |
 | 6 | `/notgroschen/` | notgroschen aufbauen, wie viel notgroschen | Tagesgeld | wie #1 |
 | 7 | `/haushaltsbuch-vorlage/` | haushaltsbuch, budget planer, haushaltsbuch vorlage | Vorlage (Freebie-Variante); Budget-App | Finanzguru 12 € |

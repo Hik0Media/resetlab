@@ -18,6 +18,18 @@ Stand: 27. November 2026
 - [ ] **API-Zugänge Pinterest und Etsy** – Schritt für Schritt siehe Abschnitt
       „### API-Zugänge (Pinterest, Etsy)“ direkt unten. Danach veröffentlicht die
       Kette ohne Handarbeit.
+- [ ] **Fixkosten-Check 2027 veröffentlichen** (Entwurf seit 17.12., listing_id 4642400501):
+      https://www.etsy.com/your/shops/me/listing-editor/edit/4642400501 → Umlaute in Titel/Tags/
+      Beschreibung prüfen (ü, ö), Kategorie, 7 Bilder, 2 PDFs, Preis 3,90 € → **Veröffentlichen**
+      (Einstellgebühr). Dann Bescheid geben → Claude verschiebt die ID in `studio/etsy/artikel.json`
+      nach „artikel“, setzt den Etsy-Link auf `/strom-gas-preiserhoehung/` und baut die Pins.
+- [ ] **Strom/Gas-Seite live prüfen** (Push 17.12.): https://roadmapforyourfuture.de/strom-gas-preiserhoehung/
+      lädt, die drei Vergleichslinks tragen Sternchen und Hinweis. GitHub → Hik0Media/resetlab →
+      Actions → „Deploy to netcup“ grün?
+- [ ] **Zurückgehaltene Änderungen entscheiden:** Etsy-Hinweis auf `/bestaetigt/`
+      (`src/app/bestaetigt/page.tsx`) und PS in Mail 3 (`content/mails/dein-spar-jahr.md`) liegen
+      seit 27.11. unkommittet im Arbeitsverzeichnis, ohne Freigabe – dreimal (08., 15., 17.12.) nicht
+      mit veröffentlicht. In eine Freigabeliste aufnehmen (Etsy-Link 4626748333 ist live) oder verwerfen.
 
 ### API-Zugänge (Pinterest, Etsy)
 
@@ -115,7 +127,7 @@ unten – dort steht der Hintergrund. Reihenfolge = sinnvolle Abarbeitung.
       EIN Gewerbe für alles: IT-Dienstleistungen (HS Media), Beratung beim Immobilienkauf
       (Hauskauf-Lotse), Internetseiten mit Online-Werbung/Affiliate-Links (RESET LAB) –
       NICHT „Vermittlung von Versicherungen/Finanzprodukten/Darlehen“ (erlaubnispflichtig, §§ 34c/d/f GewO).
-- [x] **Finanzamt (ELSTER):** Fragebogen versendet 24.11.2026 (Kleinunternehmer). Offen: Steuernummer abwarten, USt-IdNr. im Impressum bestätigen. War: nach der Anmeldung „Fragebogen zur steuerlichen Erfassung – Einzelunternehmen“,
+- [x] **Finanzamt (ELSTER):** Fragebogen versendet 24.11.2026 (Kleinunternehmer). Steuernummer erhalten (Brief 03.12.2026, Kleinunternehmer bestätigt); USt-IdNr. DE349928954 laut VIES am 10.12.2026 gültig, bleibt im Impressum. War: nach der Anmeldung „Fragebogen zur steuerlichen Erfassung – Einzelunternehmen“,
       Kleinunternehmer § 19 UStG ankreuzen. USt-IdNr. im Impressum danach prüfen/aktualisieren.
 - [x] **Partnerkonten:** bei CHECK24, Awin, financeAds Steuerstatus „Kleinunternehmer § 19 UStG“
       hinterlegen (Gutschriften ohne USt).
@@ -160,6 +172,8 @@ unten – dort steht der Hintergrund. Reihenfolge = sinnvolle Abarbeitung.
 - [ ] Nach ein paar Wochen ohne Probleme: WordPress-Datenbank in Plesk löschen.
 
 ### Entschieden (Claude, 24.11.)
+
+- entschieden (14.12., mit Heiko): Nische „Sparen im Alltag“ (Vorlagen + Alltags-Spartipps inkl. Reisen), kein zweites Pinterest-Konto, kein Werbebanner-Modell, Messpunkt 15.03.2027 (studio/BRIEFING.md).
 
 - entschieden (27.11.): Freebie = 52 Wochen klassisch A4; Etsy-Set = 3 Varianten + A6 + Anleitung. Hinweis aufs Set auf /bestaetigt/ und in Mail 3 (BRIEF.md, Abgrenzung Gratis ↔ Etsy).
 

@@ -11,4 +11,6 @@ META={
   inhalt=['31 Tage zum Ankreuzen, für jeden Monat','Pro Tag notieren, was du nicht ausgegeben hast','Eigene Regeln: erlaubt und Pause','Summe am Monatsende']),
 'haushaltsbuch-monat-2027':dict(name='Haushaltsbuch 2027',kurz='Haushaltsbuch',zeile='12 Monate: Einnahmen, Ausgaben, Sparen, Saldo',seiten_a4=14,seiten_a6=27,preis='3,90 €',ergebnis='12 Monate',
   inhalt=['12 Monatsseiten Januar bis Dezember 2027','Einnahmen, Fixkosten, variable Ausgaben, Sparen','Plan und Ist nebeneinander, Saldo pro Monat','Monatskalender mit richtigen Wochentagen','Jahresübersicht mit Summe und Durchschnitt','Anleitung mit Rechenbeispiel']),
+'fixkosten-check-2027':dict(name='Fixkosten-Check 2027',kurz='Fixkosten-Check',zeile='Alle Verträge auf einen Blick – mit Prüfkalender 2027',seiten_a4=7,seiten_a6=11,preis='3,90 €',ergebnis='15 Verträge',
+  inhalt=['Vertragsliste für 15 Verträge: Anbieter, Kosten, Laufzeit, Kündigungsfrist','Summe pro Monat und × 12 pro Jahr','Kategorien-Spickzettel: 10 Bereiche zum Durchgehen','Prüfkalender 2027 mit Feld „Kündigen bis“','Preiserhöhungsbrief prüfen: Mehrkosten selbst ausrechnen','Spar-Bilanz und Anleitung mit Rechenbeispielen']),
 }

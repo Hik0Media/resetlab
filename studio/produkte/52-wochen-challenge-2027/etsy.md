@@ -7,6 +7,12 @@
 52 Wochen Challenge 2027 Deutsch | Spar Challenge zum Ausdrucken | A4 + A6 Budget Binder | Sparplan 1378 Euro | PDF Download
 ```
 
+**Aktueller Live-Titel** (laut `studio/daten/EtsyListingsDownload.csv`, Stand 15.12.2026, gilt als aktueller Stand; 124/140 Zeichen, kein €-Zeichen):
+```
+52 Wochen Challenge 2027 Deutsch | Spar Challenge zum Ausdrucken | A4 + A6 Budget Binder | Sparplan 1.378 EUR | PDF Download
+```
+Unterschied zum Entwurf oben nur „1.378 EUR“ statt „1378 Euro“. Tags, Beschreibung und Preis sind laut CSV identisch mit dieser Datei.
+
 **Preis:** 3,90 €
 
 **Tags** (13, je ≤ 20 Zeichen)

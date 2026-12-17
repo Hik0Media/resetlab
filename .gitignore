@@ -27,3 +27,4 @@ npm-debug.log*
 studio/produkte/_generator/seiten/
 studio/produkte/_generator/out/
 studio/produkte/_generator/__pycache__/
+pins/__pycache__/

@@ -43,6 +43,17 @@ EXTRA = {
         loslegen='Plan für Januar eintragen',
         # Ausschnitt: ganze Seitenbreite, von „Einnahmen“ bis unter den Saldo-Kasten (Seite 1600 px breit, Rahmen 1760x1380)
         detail_stil='width:1600px;position:absolute;left:80px;top:-484px'),
+    # Fixkosten-Check: Hook = Zeilen der Vertragsliste (15, im PDF nachzählbar); Karten = Beispiel 1 der Anleitung (ausgedacht, per Code geprüft)
+    'fixkosten-check-2027': dict(
+        label='Vorlage zum Ausdrucken',
+        hook='15 Verträge', hook_zeile='auf einer Seite – mit Kündigungsfrist, Prüftermin und Summe pro Jahr', hook_stil='font-size:150px',
+        karten=[('Beispiel 1:<br>pro Monat', 'alle Verträge zusammen', '69,98 €'), ('Beispiel 1:<br>× 12', 'aufs Jahr gerechnet', '839,76 €'), ('Beispiel 2:<br>Preisbrief', 'Mehrkosten pro Monat', '7,50 €')],
+        varianten_titel='Rechenbeispiele mit ausgedachten Zahlen',
+        detail_titel="Jeder Vertrag, <span style='color:#D4896A'>eine Zeile.</span>",
+        loslegen='Verträge sammeln und eintragen',
+        detail_stil='width:1900px;position:absolute;left:-60px;top:-220px',
+        punkte=['Digitaler Download – es wird nichts verschickt', 'Auf Deutsch, in Euro', 'A4 und A6 als PDF', 'Druckt auch in Schwarz-Weiß',
+                'Keine Rechtsberatung – im Zweifel Verbraucherzentrale', 'Für den persönlichen Gebrauch']),
 }
 
 CSS = FONTS + """*{box-sizing:border-box;margin:0}body{font-family:Inter,sans-serif;color:#1A2B5F;overflow:hidden;width:2000px;height:2000px;position:relative}
@@ -66,7 +77,7 @@ def b1_titel(m, x, s):
 <div style='position:absolute;left:120px;top:260px;width:900px'>
 <div class='label'>{x.get('label', 'Spar-Vorlage zum Ausdrucken')}</div>
 <h1 style='font-size:104px;font-weight:800;letter-spacing:-.04em;line-height:1;margin:36px 0 30px'>{m['name']}</h1>
-<div style='font-size:210px;font-weight:800;letter-spacing:-.05em;color:#B86E50;line-height:1'>{x['hook']}</div>
+<div style='font-size:210px;font-weight:800;letter-spacing:-.05em;color:#B86E50;line-height:1;{x.get('hook_stil', '')}'>{x['hook']}</div>
 <p style='font-size:44px;color:#5B6585;line-height:1.3;margin-top:14px;width:820px'>{x['hook_zeile']}</p>
 <div style='margin-top:48px;display:flex;gap:18px;flex-wrap:wrap;font-size:38px;width:860px'>
 <span class='chip'>A4 + A6 Binder</span><span class='chip' style='background:#1A2B5F;color:#F2EDE8'>PDF sofort</span></div></div>
@@ -125,7 +136,7 @@ def b6_anleitung(m, x, s):
 <div style='margin-top:50px'>{li}</div></div>{marke()}</body>"""
 
 def b7_gut(m, x, s):
-    punkte = ['Digitaler Download – es wird nichts verschickt', 'Auf Deutsch, in Euro', 'A4 und A6 als PDF', 'Druckt auch in Schwarz-Weiß',
+    punkte = x.get('punkte') or ['Digitaler Download – es wird nichts verschickt', 'Auf Deutsch, in Euro', 'A4 und A6 als PDF', 'Druckt auch in Schwarz-Weiß',
               'Für den persönlichen Gebrauch', 'Fragen? Antwort auf Deutsch über Etsy']
     li = ''.join(f"<div style='display:flex;gap:28px;align-items:center;font-size:50px;font-weight:700;padding:26px 0'><span style='width:64px;height:64px;border-radius:50%;background:#D4896A;color:#1A2B5F;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;flex:none'>✓</span>{p}</div>" for p in punkte)
     return f"""<body style='background:#1A2B5F;color:#F2EDE8'>
