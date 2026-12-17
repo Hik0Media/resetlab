@@ -140,7 +140,9 @@ Und das Geld, das du durch einen Wechsel vielleicht nicht mehr ausgibst, kannst 
 
 → [Die 52-Wochen-Challenge 2027 mit Gratis-Tracker](/52-wochen-challenge/)
 
-{/* Etsy Fixkosten-Check, Link nach Veröffentlichung */}
+Lieber auf Papier? Unseren **Vertrags- und Fixkosten-Check 2027** mit Vertragsliste, Prüfkalender und einer Seite zum Prüfen von Preiserhöhungsbriefen gibt es zum Ausdrucken in unserem eigenen Etsy-Shop (kostenpflichtig, kein Partnerlink):
+
+→ <a href="https://www.etsy.com/de/listing/4642400501" target="_blank" rel="noopener">Fixkosten-Check 2027 auf Etsy ansehen</a>
 
 <Freebie id="52-wochen-tracker-2027" />
 

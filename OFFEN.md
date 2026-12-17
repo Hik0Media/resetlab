@@ -18,7 +18,7 @@ Stand: 27. November 2026
 - [ ] **API-Zugänge Pinterest und Etsy** – Schritt für Schritt siehe Abschnitt
       „### API-Zugänge (Pinterest, Etsy)“ direkt unten. Danach veröffentlicht die
       Kette ohne Handarbeit.
-- [ ] **Fixkosten-Check 2027 veröffentlichen** (Entwurf seit 17.12., listing_id 4642400501):
+- [x] **Fixkosten-Check 2027 veröffentlichen** (erledigt 17.12., laut Etsy-Abruf „active“; ID nach „artikel“ verschoben, Etsy-Link auf `/strom-gas-preiserhoehung/` gesetzt, Pins beim pinbauer) (listing_id 4642400501):
       https://www.etsy.com/your/shops/me/listing-editor/edit/4642400501 → Umlaute in Titel/Tags/
       Beschreibung prüfen (ü, ö), Kategorie, 7 Bilder, 2 PDFs, Preis 3,90 € → **Veröffentlichen**
       (Einstellgebühr). Dann Bescheid geben → Claude verschiebt die ID in `studio/etsy/artikel.json`
