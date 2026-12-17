@@ -1,6 +1,6 @@
 # Etsy-Listing: Vertrags- und Fixkosten-Check 2027
 
-**Live:** noch nicht veröffentlicht. Etsy-Entwurf angelegt 17.12.2026 (listing_id 4642400501, 7 Bilder, 2 PDFs, 3,90 €): https://www.etsy.com/your/shops/me/listing-editor/edit/4642400501 – Heiko prüft und veröffentlicht. Danach hier den Listing-Link eintragen, erst dann entstehen Pins und der Link auf der Strom/Gas-Seite.
+**Live:** seit 17.12.2026 veröffentlicht (laut Etsy-Abruf „active“): https://www.etsy.com/de/listing/4642400501 – verlinkt auf `/strom-gas-preiserhoehung/`, Pins 15 und 17 in Freigabe 17.12.
 
 **Titel** (134/140 Zeichen, „+“ einmal, kein % : &, kein €-Zeichen)
 ```

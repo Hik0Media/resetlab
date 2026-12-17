@@ -46,7 +46,7 @@ Lage am 16.12.: 6 Etsy-Vorlagen sind live, das Haushaltsbuch 2027 (4635954532) h
 | Pin 12 Etsy: 100 Umschläge, neues Layout | pinbauer | https://www.etsy.com/de/listing/4626752125 | Sa 19.12. | geplant |
 | Pin 13 Website: 52-Wochen-Tracker, Variante „rückwärts“ | pinbauer | https://roadmapforyourfuture.de/52-wochen-challenge/ | Sa 19.12. | geplant |
 | Pin 14 Website: Spar-Challenges, „Start am 04.01.2027“ | pinbauer | https://roadmapforyourfuture.de/spar-challenges/ | Sa 19.12. | geplant |
-| Pins Strom/Gas-Seite und Fixkosten-Check | pinbauer | neue Themenseite / Etsy | KW 52 | erst nach Freigabe und Deploy der Seite bzw. Veröffentlichung des Listings |
+| Pins Strom/Gas-Seite und Fixkosten-Check (Paket 2b, Pins 15–18: 2× Etsy 4642400501, 2× `/strom-gas-preiserhoehung/`) | pinbauer | `studio/pins/2026-12-18/` | ~~KW 52~~ Fr 18.12. | gebaut 17.12. (Seite live, Listing live), in Freigabe 17.12. |
 | **Website-Text (max. 1 Themenseite)** | | | | |
 | Themenseite „Preiserhöhung bei Strom oder Gas: Brief prüfen, kündigen, wechseln“ nur als Entwurf: Schritte, Fristen, Links `strom-vergleich` / `gas-vergleich` / `oekostrom-vergleich` mit Sternchen, Hinweis im Abschnitt und `rel="sponsored noopener"`, keine Ersparnisbehauptung, keine Zahlen ohne Quelle, Fristen und §§ gegen gesetze-im-internet.de prüfen (StromGVV/GasGVV, EnWG), Verweis auf Gratis-Tracker, später auf den Fixkosten-Check | texter | `studio/texte/strom-gas-preiserhoehung.md` (nicht `content/`) | ~~Do 17.12.~~ Mi 16.12. | freigegeben 16.12.; am 17.12. nach `content/themen/strom-gas-preiserhoehung.md` übernommen, Pin-Bild 2:3 `public/img/pins/strom-gas-preiserhoehung.webp`, gebaut und gepusht |
 | **Mail-Ideen** | | | | |
@@ -90,7 +90,7 @@ Mi 16.12.2026. Heute sind keine Pins fällig (Paket 2 kommt am Do 17.12.). Der a
    - Sonderkündigungsrecht und Fristen
    - Wechseln in 3 Schritten
    - Vergleichen: CHECK24-Links `strom-vergleich`, `gas-vergleich`, `oekostrom-vergleich` aus `content/links.json`, je mit Sternchen, Hinweis „Werbung/Partnerlink“ im selben Abschnitt und `rel="sponsored noopener"`
-   - Verträge im Blick behalten: Verweis auf den Gratis-Tracker `/52-wochen-challenge/` und einen Platzhalter `<!-- Etsy Fixkosten-Check, Link nach Veröffentlichung -->` (noch keinen Link setzen)
+   - Verträge im Blick behalten: Verweis auf den Gratis-Tracker `/52-wochen-challenge/` und einen Platzhalter `<!-- Etsy Fixkosten-Check, Link nach Veröffentlichung -->` (Link am 17.12. gesetzt, Listing live)
    Am Ende eine Pin-Idee (Titel ≤ 100 Zeichen) und eine Bildbeschreibung für das Hochformatbild 2:3.
    **Jede Frist und jede §-Angabe** wird gegen gesetze-im-internet.de geprüft (StromGVV, GasGVV, EnWG § 41) und mit URL und Abrufdatum am Dateiende belegt. Was sich nicht belegen lässt, fliegt raus. Keine Ersparnisbehauptung und keine Verivox-Durchschnittswerte im Fließtext. Ein allgemeiner Hinweis „viele Grundversorger erhöhen zum Jahreswechsel“ ist erlaubt, wenn er die Quelle aus der Recherche [4] mit Datum nennt. Keine Rechtsberatung, Hinweis auf die Verbraucherzentrale.
    Abhängigkeit: keine. Die Übernahme nach `content/themen/` und das Deploy erfolgen erst nach Freigabe (nicht heute).
